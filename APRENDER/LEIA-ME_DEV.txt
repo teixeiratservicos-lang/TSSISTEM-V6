@@ -1,0 +1,38 @@
+TS SISTEM X v6.2 - DEV (SO NO SEU COMPUTADOR)
+Supabase novo: https://atptwsxkzgshmlfiqmqp.supabase.co   (banco ZERADO)
+Esta pasta tem a chave service_role (.env.dev) e a chave privada de assinatura: NUNCA envie para cliente.
+Para o cliente use a pasta TSX_PRODUCAO_v6.1.
+
+== CONFIGURAR O SUPABASE (uma vez) ==
+1) SQL Editor > New query > cole TODO o supabase_setup.sql > Run.
+   (cria: telemetria, atualizacoes, chamados/contatos, pagamentos, codigos; pode rodar de novo sem apagar nada)
+2) Para o PAGAMENTO funcionar, publique a funcao (precisa do Supabase CLI):
+     supabase login
+     supabase secrets set MP_ACCESS_TOKEN=APP_USR-xxxxxxxx --project-ref atptwsxkzgshmlfiqmqp     (Access Token do Mercado Pago)
+     supabase functions deploy mp-mensalidade --no-verify-jwt --project-ref atptwsxkzgshmlfiqmqp
+   Webhook: a propria funcao informa a notification_url ao Mercado Pago.
+3) pip install -r requirements.txt
+
+== PUBLICAR ATUALIZACAO (clientes recebem sozinhos ao fechar o sistema) ==
+   python publicar_update.py --versao 6.1.1 --app app.py --templates templates --notas "o que mudou"
+   (sempre AUMENTE a versao; a chave publica de assinatura ja esta no app.py)
+
+== CONTATOS / CHAMADOS / CLIENTES / CODIGOS ==
+   python dev_tools.py clientes                  (online, versao, plano, LINK DO TUNEL de cada cliente)
+   python dev_tools.py chamados | ver <id> | responder <id> "texto" | resolver <id>
+   python dev_tools.py codigos licenca 30 10     (10 codigos de 30 dias)   |   codigos reset 5
+   python dev_tools.py pagamentos
+
+== DEV x PRODUCAO ==
+O HTML e o mesmo; no DEV a "Area do desenvolvedor" aparece no login (senha tsdev2026, so para testes locais).
+
+== NOVIDADES v6.2 ==
+- Financeiro: quadro "Dinheiro por origem" + extrato (academia, padaria, marketing, clinica, RH, OS...) + A receber / A pagar / Fiado.
+- PDV: cadastro de fiado aparece na hora; "A Prazo (Empresa)" agora vai para Contas a RECEBER (antes ia para Contas a Pagar).
+- OS: sinal e pagamentos (parciais tambem) entram no financeiro e no caixa.
+- Balanca em todos os PDVs (etiqueta com codigo+peso/preco, e leitura por cabo USB). Configuracoes > Balanca.
+- Caixa separado por usuario. Academia abre na Liberacao. Aviso de "outro dispositivo" removido.
+- Configuracoes > "Montar meu sistema": escolher tudo que vai usar em um lugar so.
+- Mercado Pago: GUIA_MERCADO_PAGO.html + configurar_mercadopago.bat + assistente na Area do Desenvolvedor.
+- Painel do Netlify: pasta painel_netlify (LEIA-ME_NETLIFY.txt). Rode antes painel_netlify/supabase_painel_extra.sql no Supabase.
+- IMPORTANTE: apos mudar a funcao do Mercado Pago, publique de novo (configurar_mercadopago.bat).

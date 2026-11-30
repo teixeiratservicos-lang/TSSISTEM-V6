@@ -1,0 +1,7 @@
+flask>=3.0
+requests>=2.31
+cryptography>=42.0
+lxml>=5.0
+waitress>=3.0
+# só para gerar o .exe (máquina do desenvolvedor):
+pyinstaller>=6.9

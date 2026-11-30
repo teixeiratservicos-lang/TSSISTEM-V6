@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guia: receber mensalidades pelo Mercado Pago</title>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--tx:#1d2420;--mut:#5d6b63;--ac:#0b7a4b;--wa:#fff4d6;--wb:#e0b34a;--code:#10231a}
+@media(prefers-color-scheme:dark){:root{--bg:#121714;--card:#1b231f;--tx:#e8efe9;--mut:#9fb0a5;--ac:#3ecf8e;--wa:#3a3216;--wb:#a8832c;--code:#0a120e}}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,Segoe UI,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:26px;margin:.2em 0}h2{font-size:20px;margin:0 0 8px;color:var(--ac)}
+.card{background:var(--card);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 1px 3px #0002}
+.n{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--ac);color:#fff;align-items:center;justify-content:center;font-weight:800;margin-right:8px}
+pre{background:var(--code);color:#d6ffe9;padding:12px;border-radius:10px;overflow:auto;font-size:14px;white-space:pre-wrap;word-break:break-all}
+.warn{background:var(--wa);border-left:5px solid var(--wb);padding:10px 14px;border-radius:8px;margin:10px 0}
+.ok{color:var(--ac);font-weight:700}.mut{color:var(--mut)}
+table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #8883;padding:6px;text-align:left;font-size:15px}
+kbd{background:#8883;border-radius:5px;padding:1px 6px}
+</style></head><body><main>
+<h1>Receber as mensalidades dos lojistas pelo Mercado Pago</h1>
+<p class="mut">Guia para quem não é de tecnologia. Faça na ordem, copie e cole os comandos. Tempo: uns 15 minutos.</p>
+
+<div class="card"><h2>Como funciona (30 segundos)</h2>
+<p>O lojista clica em <b>Pagar agora</b> dentro do sistema → abre o Mercado Pago (Pix ou cartão) → o dinheiro cai <b>na sua conta Mercado Pago</b> → o Mercado Pago avisa o Supabase → o sistema do lojista <b>libera sozinho</b> o plano e os módulos. Você não faz nada.</p>
+<p>A senha da sua conta (Access Token) fica <b>só dentro do Supabase</b>. O sistema do lojista nunca vê.</p></div>
+
+<div class="warn"><b>Segurança, importante:</b> você colou seu Access Token e o Client Secret numa conversa. Por precaução, no Mercado Pago vá em <i>Suas integrações → sua aplicação → Credenciais de produção</i> e gere novas credenciais depois que tudo estiver funcionando. Depois troque o valor <code>MP_ACCESS_TOKEN</code> no arquivo <code>.env.dev</code> e rode de novo o <code>configurar_mercadopago.bat</code>. Só o <b>Access Token</b> é usado nesse esquema. Public Key, Client ID e Client Secret ficam guardados no <code>.env.dev</code> e não são necessários agora.</div>
+
+<div class="card"><h2><span class="n">1</span>Instalar o Supabase CLI (uma vez só)</h2>
+<p>Abra o <b>CMD</b> (tecla Windows, digite <kbd>cmd</kbd>, Enter). Se você tem o Node.js instalado, cole:</p>
+<pre>npm install -g supabase</pre>
+<p>Se não tiver o Node.js, instale em <b>nodejs.org</b> (botão LTS, avançar, avançar) e feche e abra o CMD de novo. Para conferir:</p>
+<pre>supabase --version</pre>
+<p class="mut">Se aparecer um número de versão, está certo.</p></div>
+
+<div class="card"><h2><span class="n">2</span>Rodar o configurador (o jeito fácil)</h2>
+<p>Na pasta <b>TSX_DEV</b> dê dois cliques em <b>configurar_mercadopago.bat</b>. Ele faz tudo sozinho:</p>
+<ol><li>abre o navegador para você entrar no Supabase (clique em autorizar);</li><li>guarda o Access Token no Supabase;</li><li>publica a função de cobrança.</li></ol>
+<p>No final deve aparecer <span class="ok">Deployed Function mp-mensalidade</span>.</p>
+<p><b>Prefere digitar?</b> No CMD, entre na pasta (troque o caminho) e rode os 3 comandos:</p>
+<pre>cd /d C:\caminho\da\pasta\TSX_DEV
+supabase login
+supabase secrets set MP_ACCESS_TOKEN=COLE-AQUI-O-ACCESS-TOKEN --project-ref atptwsxkzgshmlfiqmqp
+supabase functions deploy mp-mensalidade --no-verify-jwt --project-ref atptwsxkzgshmlfiqmqp</pre>
+<p class="mut">Sempre que eu mudar a função (esta versão mudou), rode o passo de publicar de novo. Quem já está publicado continua funcionando.</p></div>
+
+<div class="card"><h2><span class="n">3</span>Avisar o Mercado Pago quando alguém pagar <span class="mut">(recomendado)</span></h2>
+<ol>
+<li>Entre em <b>mercadopago.com.br/developers</b> → <b>Suas integrações</b> → clique na sua aplicação.</li>
+<li>Menu <b>Webhooks</b> → <b>Configurar notificações</b> → aba <b>Modo de produção</b>.</li>
+<li>Em <b>URL de produção</b> cole:
+<pre>https://atptwsxkzgshmlfiqmqp.supabase.co/functions/v1/mp-mensalidade</pre></li>
+<li>Marque o evento <b>Pagamentos</b> e salve.</li>
+</ol>
+<p class="mut">Mesmo sem esse passo a função informa o endereço a cada cobrança, mas aqui fica mais seguro.</p></div>
+
+<div class="card"><h2><span class="n">4</span>Testar se está tudo certo</h2>
+<p><b>Pelo sistema:</b> abra o sistema DEV → tela de login → <b>Área do Desenvolvedor</b> (senha de teste <code>tsdev2026</code>) → no quadro <i>Assistente Mercado Pago</i> clique em <b>Verificar agora</b>.</p>
+<table><tr><th>Se aparecer</th><th>O que fazer</th></tr>
+<tr><td class="ok">✔ Tudo certo! Conta Mercado Pago: seu-nome</td><td>Pronto. Pode cobrar.</td></tr>
+<tr><td>Ainda não tem o Access Token</td><td>Refaça o passo 2 (o token estava errado ou faltando).</td></tr>
+<tr><td>Versão antiga / erro 404</td><td>Refaça o passo 2 (publicar a função).</td></tr>
+<tr><td>O Mercado Pago recusou o Access Token</td><td>Use o de <b>produção</b> (começa com APP_USR-), não o de teste.</td></tr></table>
+<p><b>Teste real barato:</b> no painel do Netlify (aba <i>Mercado Pago</i>) clique em <b>Criar cobrança de teste de R$ 1,00</b>, pague no Pix com seu celular e veja o valor entrar na sua conta.</p></div>
+
+<div class="card"><h2>Painel no Netlify (atender chamados, atualizações, usuários ao vivo)</h2>
+<p>A pasta <b>painel_netlify</b> tem o site pronto. O passo a passo está em <b>painel_netlify/LEIA-ME_NETLIFY.txt</b>. Resumo: criar o site no Netlify com essa pasta, cadastrar 2 variáveis em <i>Site configuration → Environment variables</i> (<code>SUPABASE_SERVICE_KEY</code> e <code>UPDATE_PRIVATE_KEY_PEM</code>; a <code>MP_ACCESS_TOKEN</code> é opcional para o assistente do Mercado Pago). Antes, rode no Supabase (SQL Editor) o arquivo <b>painel_netlify/supabase_painel_extra.sql</b>, que cria o histórico diário usado nos gráficos.</p>
+<p class="mut">Os valores dessas variáveis estão no seu <code>.env.dev</code> e no arquivo <code>chave_privada_update.pem</code> (abra com o Bloco de Notas e copie tudo, inclusive as linhas BEGIN/END). Não existe login no painel, por isso <b>não divulgue o endereço do site</b>.</p></div>
+
+<div class="card"><h2>Perguntas rápidas</h2>
+<p><b>Quanto o Mercado Pago cobra?</b> A taxa normal dele por Pix/cartão, descontada do que cai na sua conta.</p>
+<p><b>O lojista pagou e não liberou.</b> Peça para abrir <i>Plano &amp; Assinatura</i> → <i>Já paguei - verificar agora</i>. Ou gere um código em <code>python dev_tools.py codigos licenca 30 1</code> (ou na aba <i>Códigos</i> do painel).</p>
+<p><b>Mudei preço de módulo.</b> A tabela de preços existe em 2 lugares que precisam ser iguais: no sistema (<code>const PLAN</code>) e em <code>supabase/functions/mp-mensalidade/index.ts</code>. Mude os dois e publique a função de novo.</p></div>
+</main></body></html>

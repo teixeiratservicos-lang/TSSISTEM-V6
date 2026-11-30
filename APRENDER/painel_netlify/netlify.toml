@@ -1,0 +1,18 @@
+# Painel do desenvolvedor - TS SISTEM X
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+# atalho opcional: /api/ping -> função (o painel chama direto /.netlify/functions/painel)
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/painel/:splat"
+  status = 200
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"

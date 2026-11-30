@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>TS SISTEM X · Painel</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='tsf' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%236bffa8'/%3E%3Cstop offset='.55' stop-color='%2317b566'/%3E%3Cstop offset='1' stop-color='%23065f35'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23000'/%3E%3Cpath d='M0 46 L64 18 L64 64 L0 64 Z' fill='url(%23tsf)' opacity='.16'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='26' letter-spacing='-1' fill='url(%23tsf)'%3ETS%3C/text%3E%3Crect x='20' y='46.5' width='24' height='3' rx='1.6' fill='url(%23tsf)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f0ea; --bg2:#ebe7df; --surf:#fffdf9; --surf2:#f8f5ef; --line:#e1dccf; --ink:#1d1b18; --mut:#6f6a60; --faint:#a39d90;
+  --acc:#e4570f; --acc-ink:#fff; --acc-soft:#fde7d9; --ok:#17803d; --ok-soft:#dcf3e2; --warn:#a96a00; --warn-soft:#fbefcf; --bad:#c62f3c; --bad-soft:#fbe0e3; --info:#2f5fd0; --info-soft:#e1eaff;
+  --shadow:0 1px 0 rgba(0,0,0,.03),0 8px 24px -12px rgba(60,40,10,.18);
+  --c1:#e4570f; --c2:#0f9d8a; --c3:#4f63d8; --c4:#d19a0a; --c5:#d0456a; --c6:#4c9a3a; --c7:#8a5fd0; --c8:#2f8fc9;
+  --f-d:'Bricolage Grotesque','DM Sans',ui-sans-serif,system-ui,sans-serif; --f-b:'DM Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif; --f-m:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0d0f12; --bg2:#12151a; --surf:#171a20; --surf2:#1c2027; --line:#2a2f38; --ink:#ece8df; --mut:#9a9588; --faint:#6a6659;
+  --acc:#ff8a4c; --acc-ink:#1a0f08; --acc-soft:#3a2315; --ok:#52d17e; --ok-soft:#14301f; --warn:#f0bf4c; --warn-soft:#352a0e; --bad:#ff6b78; --bad-soft:#3a171c; --info:#7f9bff; --info-soft:#1a2446;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 10px 30px -14px rgba(0,0,0,.7);
+  --c1:#ff8a4c; --c2:#3dd6c0; --c3:#8b9cff; --c4:#f5c542; --c5:#ef6b8a; --c6:#7fd36b; --c7:#b58cf0; --c8:#5fb3e8; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0d0f12; --bg2:#12151a; --surf:#171a20; --surf2:#1c2027; --line:#2a2f38; --ink:#ece8df; --mut:#9a9588; --faint:#6a6659;
+  --acc:#ff8a4c; --acc-ink:#1a0f08; --acc-soft:#3a2315; --ok:#52d17e; --ok-soft:#14301f; --warn:#f0bf4c; --warn-soft:#352a0e; --bad:#ff6b78; --bad-soft:#3a171c; --info:#7f9bff; --info-soft:#1a2446;
+  --shadow:0 1px 0 rgba(255,255,255,.03),0 10px 30px -14px rgba(0,0,0,.7);
+  --c1:#ff8a4c; --c2:#3dd6c0; --c3:#8b9cff; --c4:#f5c542; --c5:#ef6b8a; --c6:#7fd36b; --c7:#b58cf0; --c8:#5fb3e8; color-scheme:dark;}
+*{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 var(--f-b);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--acc)} h1,h2,h3{font-family:var(--f-d);margin:0;letter-spacing:-.01em}
+.mono{font-family:var(--f-m);font-variant-numeric:tabular-nums}
+svg.i{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* layout */
+#app{display:grid;grid-template-columns:232px 1fr;min-height:100vh}
+#side{position:sticky;top:0;height:100vh;background:var(--bg2);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:18px 12px;gap:4px;z-index:40;overflow-y:auto}
+.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 16px}
+.brand .mk{width:34px;height:34px;border-radius:10px;overflow:hidden;display:grid;place-items:center;box-shadow:0 6px 14px -6px #000a;flex:none}
+.brand .mk svg{width:100%;height:100%;display:block}
+.brand b{font:800 16px/1 var(--f-d)} .brand small{display:block;color:var(--mut);font-size:11px;margin-top:3px}
+.nav{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:10px;color:var(--mut);text-decoration:none;font-weight:600;cursor:pointer;border:0;background:none;text-align:left;width:100%}
+.nav:hover{background:var(--surf2);color:var(--ink)} .nav.on{background:var(--surf);color:var(--ink);box-shadow:var(--shadow);outline:1px solid var(--line)}
+.nav.on svg{color:var(--acc)} .nav .bd{margin-left:auto}
+.bd{min-width:20px;padding:1px 7px;border-radius:99px;background:var(--acc);color:var(--acc-ink);font:700 11px/18px var(--f-m);text-align:center}
+.bd.soft{background:var(--ok-soft);color:var(--ok)} .bd.zero{display:none}
+.sp{flex:1}
+.side-foot{display:flex;flex-direction:column;gap:8px;padding:8px;font-size:12px;color:var(--mut)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#top{display:none}
+main{padding:26px 30px 60px;max-width:1500px;width:100%;min-width:0}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.ph h1{font-size:30px;font-weight:800} .ph p{margin:4px 0 0;color:var(--mut)}
+/* componentes */
+.card{background:var(--surf);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.card h3{font-size:15px;font-weight:700;margin-bottom:2px} .card .sub{color:var(--mut);font-size:12.5px;margin-bottom:10px}
+.grid{display:grid;gap:14px} .g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;position:relative;overflow:hidden;box-shadow:var(--shadow)}
+.kpi::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--k,var(--line))}
+.kpi .l{font-size:11.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.kpi .v{font:800 28px/1.1 var(--f-d);margin-top:6px;letter-spacing:-.02em} .kpi .s{font-size:12px;color:var(--mut);margin-top:3px}
+.kpi.warn{--k:var(--warn)} .kpi.bad{--k:var(--bad)} .kpi.ok{--k:var(--ok)} .kpi.acc{--k:var(--acc)} .kpi.info{--k:var(--info)}
+.cv{position:relative;height:250px} .cv.tall{height:330px} .cv.sm{height:150px}
+.empty{color:var(--faint);padding:30px 10px;text-align:center;font-size:13px}
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surf);padding:8px 13px;border-radius:10px;cursor:pointer;font-weight:600;font-size:13.5px;text-decoration:none;color:var(--ink);white-space:nowrap}
+.btn:hover{background:var(--surf2)} .btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)} .btn.pri:hover{filter:brightness(1.07)}
+.btn.sm{padding:5px 9px;font-size:12.5px;border-radius:8px} .btn.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent} .btn.ghost{background:none}
+input[type=text],input[type=number],input[type=search],input[type=password],select,textarea{background:var(--surf2);border:1px solid var(--line);border-radius:10px;padding:8px 11px;width:100%;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}
+label.f{display:block;font-size:12px;font-weight:600;color:var(--mut);margin-bottom:4px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:600;background:var(--surf2);border:1px solid var(--line);color:var(--mut);white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent} .chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent}
+.chip.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent} .chip.info{background:var(--info-soft);color:var(--info);border-color:transparent} .chip.acc{background:var(--acc-soft);color:var(--acc);border-color:transparent}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--faint);display:inline-block;flex:none} .dot.on{background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.tabs{display:flex;gap:6px;flex-wrap:wrap} .tab{padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--surf);cursor:pointer;font-weight:600;font-size:13px;color:var(--mut)} .tab.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px} .bar .grow{flex:1;min-width:180px}
+.sr{position:relative} .sr svg{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--faint)} .sr input{padding-left:34px}
+/* tabelas */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surf);box-shadow:var(--shadow)}
+table.t{width:100%;border-collapse:collapse;font-size:13.5px}
+.t th{position:sticky;top:0;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);padding:10px 12px;background:var(--surf2);border-bottom:1px solid var(--line);white-space:nowrap;font-weight:700}
+.t td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top} .t tr:last-child td{border-bottom:0}
+.t tbody tr.cl{cursor:pointer} .t tbody tr.cl:hover td{background:var(--surf2)}
+.t .r{text-align:right} .nm{font-weight:700} .mu{color:var(--mut)} .sm{font-size:12px}
+.sess{display:flex;flex-direction:column;gap:5px}
+.ses{display:flex;gap:7px;align-items:center;flex-wrap:wrap;background:var(--surf2);border:1px solid var(--line);border-radius:10px;padding:5px 9px;font-size:12.5px}
+.ses b{font-weight:700} .ses .v{color:var(--acc);font-weight:600}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px 16px}
+.kv div>span{display:block;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;font-weight:600} .kv div>b{font-weight:600;word-break:break-word}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.alert{border-radius:12px;padding:10px 14px;margin-bottom:14px;background:var(--warn-soft);color:var(--warn);border:1px solid transparent;font-weight:500}
+.alert.bad{background:var(--bad-soft);color:var(--bad)} .alert.ok{background:var(--ok-soft);color:var(--ok)}
+pre.code{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:12px;overflow:auto;max-height:340px;font:12px/1.5 var(--f-m);white-space:pre-wrap;word-break:break-all;margin:8px 0 0}
+/* gaveta */
+#ov{position:fixed;inset:0;background:rgba(10,8,5,.55);z-index:60;display:none;backdrop-filter:blur(2px)} #ov.on{display:block}
+#drawer{position:fixed;top:0;right:0;height:100%;width:min(760px,100%);background:var(--bg);z-index:61;transform:translateX(102%);transition:transform .25s ease;overflow-y:auto;border-left:1px solid var(--line);padding:20px}
+#drawer.on{transform:none}
+.dh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-bottom:14px}
+.dh h2{font-size:24px;font-weight:800}
+.sec{margin:16px 0 8px;font:700 12px var(--f-b);text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+/* chamados */
+.tk{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:14px;height:calc(100vh - 210px);min-height:480px}
+.tkl{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-right:2px}
+.tki{background:var(--surf);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer} .tki:hover{border-color:var(--faint)} .tki.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc-soft)}
+.tki .a{display:flex;justify-content:space-between;gap:8px;font-weight:700} .tki .b{color:var(--mut);font-size:13px;margin:2px 0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkt{display:flex;flex-direction:column;min-height:0;padding:0;overflow:hidden}
+.tkh{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;align-items:center}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg2)}
+.m{max-width:78%;padding:9px 13px;border-radius:14px;white-space:pre-wrap;word-break:break-word;border:1px solid var(--line);background:var(--surf)}
+.m.dev{align-self:flex-end;background:var(--acc);color:var(--acc-ink);border-color:transparent;border-bottom-right-radius:4px} .m.cliente{align-self:flex-start;border-bottom-left-radius:4px}
+.m small{display:block;opacity:.7;font-size:11px;margin-top:4px} .m img{max-width:220px;max-height:160px;border-radius:8px;display:block;margin-top:6px;cursor:zoom-in}
+.comp{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)} .comp textarea{resize:none;height:44px}
+.tkback{display:none}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;place-items:center;z-index:90;cursor:zoom-out} #lb.on{display:grid} #lb img{max-width:94vw;max-height:92vh;border-radius:8px}
+/* atualizações / assistente */
+.drop{border:2px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);cursor:pointer;background:var(--surf2)} .drop.hv{border-color:var(--acc);background:var(--acc-soft)}
+.step{display:grid;grid-template-columns:42px 1fr;gap:14px} .step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 15px var(--f-d);background:var(--surf2);border:2px solid var(--line);color:var(--mut)}
+.step.ok .n{background:var(--ok);border-color:var(--ok);color:#fff} .step.bad .n{background:var(--bad);border-color:var(--bad);color:#fff}
+.copybox{display:flex;gap:8px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:6px 6px 6px 12px;font:12.5px var(--f-m);word-break:break-all}
+.copybox span{flex:1;min-width:0}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden} .prog i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s}
+#toasts{position:fixed;bottom:16px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:100}
+.toast{background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:10px;box-shadow:var(--shadow);max-width:340px;font-weight:500;animation:up .2s} .toast.bad{background:var(--bad);color:#fff}
+@keyframes up{from{transform:translateY(8px);opacity:0}}
+#keyov{position:fixed;inset:0;background:var(--bg);z-index:120;display:none;place-items:center;padding:20px} #keyov.on{display:grid}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--acc);border-radius:50%;animation:rot .7s linear infinite} @keyframes rot{to{transform:rotate(360deg)}}
+.cdown{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:10px} .cdown i{display:block;height:100%;background:var(--ok);width:100%}
+/* responsivo */
+@media (max-width:1100px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  #app{grid-template-columns:1fr}
+  #side{position:fixed;left:0;top:0;width:260px;transform:translateX(-102%);transition:transform .22s;box-shadow:var(--shadow)} #side.on{transform:none}
+  #top{display:flex;position:sticky;top:0;z-index:30;align-items:center;gap:10px;background:var(--bg2);border-bottom:1px solid var(--line);padding:10px 16px}
+  #top b{font:800 16px var(--f-d)} main{padding:18px 16px 50px} .ph h1{font-size:24px}
+  .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .tk{grid-template-columns:1fr;height:auto} .tk .tkt{display:none;height:calc(100vh - 150px)} .tk.th .tkl{display:none} .tk.th .tkt{display:flex} .tkback{display:inline-flex}
+  .m{max-width:90%}
+}
+@media (max-width:760px){
+  table.rt thead{display:none} table.rt,table.rt tbody,table.rt tr,table.rt td{display:block;width:100%}
+  table.rt tr{padding:10px 12px;border-bottom:1px solid var(--line)} table.rt tr:last-child{border-bottom:0}
+  table.rt td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
+  table.rt td::before{content:attr(data-l);color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;text-align:left;padding-top:2px;flex:none}
+  table.rt td.nm{font-size:15px;justify-content:flex-start;text-align:left} table.rt td.nm::before{display:none}
+  table.rt td .sess{align-items:flex-end}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr))} .kpi .v{font-size:24px}
+}
+</style>
+</head>
+<body>
+<div id="top"><button class="btn sm" id="mbtn" aria-label="Menu"></button><b>TS SISTEM X</b><span class="sp"></span><span id="topbd"></span></div>
+<div id="app">
+  <aside id="side">
+    <div class="brand"><div class="mk">TS</div><div><b>TS SISTEM X</b><small>Painel do desenvolvedor</small></div></div>
+    <nav id="nav"></nav>
+    <div class="sp"></div>
+    <div class="side-foot">
+      <div class="row"><span class="dot" id="cdot"></span><span id="cst">conectando…</span></div>
+      <div class="row"><button class="btn sm" id="bref"></button><button class="btn sm" id="bthm"></button></div>
+    </div>
+  </aside>
+  <main id="main"><div class="empty"><span class="spin"></span> Carregando…</div></main>
+</div>
+<div id="ov"></div><aside id="drawer" aria-hidden="true"></aside>
+<div id="lb"><img alt=""></div><div id="toasts"></div>
+<div id="keyov"><form class="card" id="keyf" style="max-width:380px;width:100%"><h2>Chave do painel</h2><p class="mu">Este painel está protegido. Digite a chave (PAINEL_CHAVE) que você definiu no Netlify.</p>
+<input type="password" id="keyin" placeholder="Chave" autocomplete="current-password"><p id="keyerr" class="sm" style="color:var(--bad);min-height:18px"></p><button class="btn pri" style="width:100%;justify-content:center">Entrar</button></form></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+'use strict';
+/* =========================== utilidades =========================== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const IC = {
+  home: '<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>', live: '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+  store: '<path d="M4 9l1.5-5h13L20 9"/><path d="M4 9a2.7 2.7 0 005.3 0 2.7 2.7 0 005.4 0A2.7 2.7 0 0020 9"/><path d="M5 12v8h14v-8"/>',
+  receipt: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>', chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+  upload: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>', key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+  wallet: '<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><path d="M3 7l12-3v3M16 14h3"/>', card: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>', moon: '<path d="M20 14A8 8 0 019.5 4 8 8 0 1020 14z"/>',
+  refresh: '<path d="M20 11a8 8 0 00-14-4l-2 2M4 4v5h5M4 13a8 8 0 0014 4l2-2M20 20v-5h-5"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1h3"/>',
+  x: '<path d="M5 5l14 14M19 5L5 19"/>', check: '<path d="M4 12l5 5L20 6"/>', search: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',
+  send: '<path d="M3 11l18-8-8 18-2-8z"/>', back: '<path d="M15 5l-7 7 7 7"/>' };
+const ic = (n) => `<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[n] || ''}</svg>`;
+const TZ = 'America/Sao_Paulo';
+const nInt = (v) => { const n = Number(v); return Number.isFinite(n) ? n : 0; };
+const has = (v) => v !== undefined && v !== null && v !== '';
+const fInt = (v) => has(v) ? nInt(v).toLocaleString('pt-BR') : '—';
+const fBRL = (v) => has(v) ? nInt(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }) : '—';
+const fBRLs = (v) => nInt(v) >= 10000 ? 'R$ ' + (nInt(v) / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' mil' : fBRL(v);
+const dFmt = new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+const dFull = new Intl.DateTimeFormat('pt-BR', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const dayFmt = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ });
+const toDate = (v) => { if (!v) return null; const d = new Date(String(v).includes(' ') && !String(v).includes('T') ? String(v).replace(' ', 'T') : v); return isNaN(d) ? null : d; };
+const fDT = (v) => { const d = toDate(v); return d ? dFmt.format(d).replace(',', '') : '—'; };
+const fDTf = (v) => { const d = toDate(v); return d ? dFull.format(d).replace(',', '') : '—'; };
+const fDay = (s) => has(s) ? String(s).slice(0, 10).split('-').reverse().slice(0, 2).join('/') : '—';
+const hoje = () => dayFmt.format(new Date());
+const ago = (v) => { const d = toDate(v); if (!d) return '—'; const s = Math.max(0, (Date.now() - d) / 1000);
+  if (s < 60) return 'agora'; if (s < 3600) return 'há ' + Math.floor(s / 60) + ' min'; if (s < 86400) return 'há ' + Math.floor(s / 3600) + ' h'; return 'há ' + Math.floor(s / 86400) + ' d'; };
+const idle = (s) => { s = nInt(s); return s < 60 ? 'ativo agora' : s < 3600 ? 'parado há ' + Math.floor(s / 60) + ' min' : 'parado há ' + Math.floor(s / 3600) + ' h'; };
+const vTup = (v) => (String(v || '').match(/\d+/g) || [0]).map(Number);
+const vCmp = (a, b) => { const x = vTup(a), y = vTup(b); for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d < 0 ? -1 : 1; } return 0; };
+const vNice = (v) => has(v) ? 'v' + String(v).replace(/^v/i, '') : '—';
+const ex = (u) => (u && typeof u.extra === 'object' && u.extra) || {};
+const arr = (v) => Array.isArray(v) ? v : [];
+const safeUrl = (u) => /^https?:\/\/[^\s"'<>]+$/i.test(String(u || '')) ? String(u) : '';
+const VIEWS = { pdv: 'PDV / Caixa', finance: 'Financeiro', stock: 'Estoque', payables: 'Contas a pagar', receivables: 'Contas a receber', fiados: 'Fiados', history: 'Histórico de vendas', cashlog: 'Log do caixa', settings: 'Configurações', customers: 'Clientes', bills: 'Boletos', nfe: 'Notas fiscais', help: 'Ajuda', plano: 'Plano', clothes: 'Moda', phones: 'Celulares', assets: 'Patrimônio', service: 'Ordens de serviço', academia: 'Academia', clinica: 'Clínica', pcp: 'PCP', padaria: 'Padaria', rh: 'RH', vendas: 'Vendas (CRM)', marketing: 'Marketing', prospeccao: 'Prospecção', tickets: 'Chamados', purchases: 'Compras', docs: 'Documentos' };
+const vName = (v) => VIEWS[v] || v || '—';
+const online = (u) => u.online_agora !== undefined ? !!u.online_agora : (!!u.is_online && toDate(u.last_ping) && Date.now() - toDate(u.last_ping) < 180000);
+const pingHoje = (u) => { const d = toDate(u.last_ping); return !!d && dayFmt.format(d) === hoje(); };
+const sum = (a, f) => a.reduce((s, x) => s + nInt(f(x)), 0);
+const plural = (n, a, b) => n === 1 ? a : b;
+function toast(msg, bad) { const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : ''); t.textContent = msg; $('#toasts').append(t); setTimeout(() => t.remove(), bad ? 6000 : 2800); }
+async function copiar(txt) {
+  try { await navigator.clipboard.writeText(txt); } catch { const t = document.createElement('textarea'); t.value = txt; document.body.append(t); t.select(); try { document.execCommand('copy'); } catch {} t.remove(); }
+  toast('Copiado!');
+}
+const sk = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+
+/* =========================== API =========================== */
+const ENDPOINT = '/.netlify/functions/painel';
+let chaveFn = null;
+async function api(acao, dados = {}) {
+  let r;
+  try { r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-painel-chave': sk('tsx_painel_chave') || '' }, body: JSON.stringify({ acao, ...dados }) }); }
+  catch (e) { throw new Error('Sem conexão com a função do painel. ' + e.message); }
+  let d = null; try { d = await r.json(); } catch { /* resposta não-JSON */ }
+  if (r.status === 401 && d && /Chave do painel/.test(d.erro || '')) { pedirChave(); throw new Error(d.erro); }
+  if (!r.ok || (d && d.erro)) throw new Error((d && d.erro) || (r.status === 404 ? 'Função não encontrada (404). O deploy do Netlify não incluiu a pasta netlify/functions — veja o LEIA-ME.' : 'Erro ' + r.status));
+  return d;
+}
+function pedirChave() { $('#keyov').classList.add('on'); setTimeout(() => $('#keyin').focus(), 50); }
+$('#keyf').addEventListener('submit', async (e) => {
+  e.preventDefault(); sk('tsx_painel_chave', $('#keyin').value);
+  try { await api('autenticar'); $('#keyov').classList.remove('on'); $('#keyerr').textContent = ''; iniciar(); }
+  catch (er) { $('#keyerr').textContent = 'Chave incorreta.'; }
+});
+
+/* =========================== estado =========================== */
+const S = { res: null, clientes: [], cfg: null, pagina: 'visao', tk: { lista: [], cont: {}, cats: [], sel: null, msgs: [], filtro: 'todos', busca: '' }, cli: { q: '', f: 'todos', ord: 'nome' }, ver: null, pagto: [], codigos: null, upd: { files: [], ver: '', notas: '', log: [], busy: false } };
+const T = {}; /* timers */
+const charts = {};
+const PAGES = [['visao', 'Visão geral', 'home'], ['aovivo', 'Ao vivo', 'live'], ['clientes', 'Clientes', 'store'], ['nf', 'Notas fiscais', 'receipt'], ['chamados', 'Chamados', 'chat'], ['atualizacoes', 'Atualizações', 'upload'], ['codigos', 'Códigos', 'key'], ['pagamentos', 'Pagamentos', 'wallet'], ['mp', 'Mercado Pago', 'card']];
+$('#nav').innerHTML = PAGES.map(([id, n, i]) => `<a class="nav" href="#${id}" data-p="${id}">${ic(i)}<span>${n}</span><span class="bd zero" id="bd-${id}"></span></a>`).join('');
+$('#mbtn').innerHTML = ic('menu'); $('#bref').innerHTML = ic('refresh') + ' Atualizar';
+const setTheme = (t) => { if (t) document.documentElement.dataset.theme = t; const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; $('#bthm').innerHTML = ic(dark ? 'sun' : 'moon') + (dark ? ' Claro' : ' Escuro'); };
+{ const t = sk('tsx_painel_tema'); if (t) document.documentElement.dataset.theme = t; setTheme(); }
+$('#bthm').onclick = () => { const dark = document.documentElement.dataset.theme ? document.documentElement.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches; const n = dark ? 'light' : 'dark'; sk('tsx_painel_tema', n); setTheme(n); rota(true); };
+$('#mbtn').onclick = () => $('#side').classList.toggle('on');
+$('#bref').onclick = () => carregar(true);
+
+/* =========================== gráficos =========================== */
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const pal = () => [1, 2, 3, 4, 5, 6, 7, 8].map((i) => css('--c' + i));
+function killCharts() { Object.keys(charts).forEach((k) => { try { charts[k].destroy(); } catch {} delete charts[k]; }); }
+function chart(id, cfg, vazio) {
+  const el = document.getElementById(id); if (!el) return;
+  if (charts[id]) { try { charts[id].destroy(); } catch {} delete charts[id]; }
+  const box = el.parentElement;
+  if (vazio) { box.innerHTML = `<div class="empty">${esc(vazio)}</div>`; return; }
+  if (typeof Chart === 'undefined') { box.innerHTML = '<div class="empty">Biblioteca de gráficos não carregou (sem internet?).</div>'; return; }
+  const ink = css('--mut'), grid = css('--line');
+  Chart.defaults.color = ink; Chart.defaults.font.family = css('--f-b'); Chart.defaults.font.size = 12; Chart.defaults.borderColor = grid;
+  cfg.options = Object.assign({ responsive: true, maintainAspectRatio: false, animation: { duration: 350 } }, cfg.options || {});
+  cfg.options.plugins = Object.assign({ legend: { display: false } }, cfg.options.plugins || {});
+  if (cfg.type !== 'doughnut' && cfg.type !== 'pie') {
+    const sc = cfg.options.scales || {};
+    for (const a of ['x', 'y']) sc[a] = Object.assign({ grid: { color: grid, drawBorder: false }, ticks: { color: ink, maxRotation: 0, autoSkip: true } }, sc[a] || {});
+    cfg.options.scales = sc;
+  } else cfg.options.cutout = '62%';
+  charts[id] = new Chart(el, cfg);
+}
+const cvCard = (id, t, sub, cls = '') => `<div class="card"><h3>${t}</h3><div class="sub">${sub || ''}</div><div class="cv ${cls}"><canvas id="${id}"></canvas></div></div>`;
+function porDia(rows, campo) { const m = {}; rows.forEach((r) => { m[r.day] = (m[r.day] || 0) + nInt(r[campo]); }); return m; }
+const dias = (rows) => [...new Set(rows.map((r) => String(r.day).slice(0, 10)))].sort();
+function usoModulos(u) { /* aceita {mod:n} | [{mod,n}] | [[mod,n]] */
+  const v = ex(u).module_usage_30d, out = {};
+  if (Array.isArray(v)) v.forEach((x) => { if (Array.isArray(x)) out[x[0]] = nInt(x[1]); else if (x) out[x.mod || x.module || x.name || x.view] = nInt(x.n ?? x.count ?? x.uses ?? x.actions); });
+  else if (v && typeof v === 'object') Object.entries(v).forEach(([k, n]) => { out[k] = typeof n === 'object' && n ? nInt(n.n ?? n.count ?? n.actions) : nInt(n); });
+  return out;
+}
+
+/* =========================== cálculos =========================== */
+function ativaVer() { const d = arr(S.res?.deploys).find((x) => x.status === 'active') || arr(S.res?.deploys)[0]; return d ? d.version_name : null; }
+function kpis() {
+  const C = S.clientes, H = arr(S.res?.historico), t = S.res?.chamados || {};
+  const nfs = (u) => ex(u).nf_stats || {};
+  const hj = C.filter(pingHoje);
+  const nfHoje = sum(hj, (u) => has(nfs(u).today) ? nfs(u).today : u.total_nf_issued);
+  const nf30 = sum(C, (u) => nInt(nfs(u).nfce_30d) + nInt(nfs(u).nfe_30d));
+  const nfTot = sum(C, (u) => has(nfs(u).nfce_total) || has(nfs(u).nfe_total) ? nInt(nfs(u).nfce_total) + nInt(nfs(u).nfe_total) : ex(u).nf_total_authorized);
+  const haMes = C.some((u) => has(ex(u).sales_month_value));
+  return { total: C.length, online: C.filter(online).length, ativas: C.filter((u) => u.is_active_account).length, nf: C.filter((u) => u.uses_nf).length, cupom: C.filter((u) => u.uses_coupon_only).length,
+    trial: C.filter((u) => ex(u).trial).length, vence: C.filter((u) => { const d = ex(u).license_days_left; return has(d) && d >= 0 && d <= 7; }).length, vencidas: C.filter((u) => has(ex(u).license_days_left) && ex(u).license_days_left < 0).length,
+    abertos: nInt(t.abertos) + nInt(t.atendimento), aguardando: nInt(t.aguardando_dev), nfHoje, nf30, nfTot, vendasHoje: sum(hj, (u) => u.total_sales_today), valHoje: sum(hj, (u) => ex(u).sales_today_value),
+    fatMes: haMes ? sum(C, (u) => ex(u).sales_month_value) : null };
+}
+const kpi = (l, v, s, cls = '') => `<div class="kpi ${cls}"><div class="l">${l}</div><div class="v mono">${v}</div>${s ? `<div class="s">${s}</div>` : ''}</div>`;
+function badges() {
+  const k = kpis(), b = (id, n, soft) => { const e = $('#bd-' + id); if (!e) return; e.textContent = n; e.className = 'bd' + (soft ? ' soft' : '') + (n ? '' : ' zero'); };
+  b('aovivo', k.online, true); b('chamados', k.aguardando);
+  $('#topbd').innerHTML = k.aguardando ? `<span class="bd">${k.aguardando} chamado(s)</span>` : '';
+  document.title = (k.aguardando ? `(${k.aguardando}) ` : '') + 'TS SISTEM X · Painel';
+}
+
+/* =========================== carga =========================== */
+async function carregar(manual) {
+  try {
+    const r = await api('resumo'); S.res = r; S.clientes = r.clientes || [];
+    const cn = r.chamados || {}; S.tk.cont = cn;
+    $('#cdot').className = 'dot on'; $('#cst').textContent = 'atualizado ' + new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    badges(); if (manual) toast('Dados atualizados');
+    if (manual || !S.pagina || S.pagina === 'visao' || ['clientes', 'nf', 'atualizacoes', 'pagamentos'].includes(S.pagina)) rota(true);
+  } catch (e) { $('#cdot').className = 'dot'; $('#cst').textContent = 'sem conexão'; if (!S.res) $('#main').innerHTML = `<div class="alert bad"><b>Não consegui carregar os dados.</b><br>${esc(e.message)}<br><span class="sm">Teste a função em /.netlify/functions/painel?acao=ping e confira as variáveis no Netlify (LEIA-ME).</span></div>`; else toast(e.message, true); }
+}
+const head = (t, p, extra = '') => `<div class="ph"><div><h1>${t}</h1>${p ? `<p>${p}</p>` : ''}</div><div class="row">${extra}</div></div>`;
+const status = (u) => online(u) ? '<span class="chip ok"><span class="dot on"></span>online</span>' : '<span class="chip"><span class="dot"></span>offline</span>';
+function tunelBtn(u, sm = true) { const t = safeUrl(ex(u).tunnel_url); return t ? `<a class="btn ${sm ? 'sm' : ''}" href="${esc(t)}" target="_blank" rel="noopener">${ic('ext')} abrir</a>` : '<span class="mu">—</span>'; }
+
+/* =========================== VISÃO GERAL =========================== */
+function pVisao() {
+  const k = kpis(), cfg = S.cfg?.config || {}; let al = '';
+  if (cfg.supabase === false) al += `<div class="alert bad">Falta a variável <b>SUPABASE_SERVICE_KEY</b> no Netlify. Sem ela o painel não lê os dados.</div>`;
+  if (S.res && !S.res.historico_ok) al += `<div class="alert">Histórico diário ainda não disponível: rode o arquivo <b>supabase_painel_extra.sql</b> no Supabase (os gráficos por dia dependem dele).</div>`;
+  const cards = [kpi('Clientes', fInt(k.total), 'cadastrados'), kpi('Online agora', fInt(k.online), 'últimos 3 min', 'ok'), kpi('Contas ativas', fInt(k.ativas), `${fInt(k.total - k.ativas)} inativas`), kpi('Usando NF', fInt(k.nf), 'produção, 30 dias', 'acc'), kpi('Só cupom', fInt(k.cupom), 'sem nota fiscal'),
+    kpi('Teste grátis', fInt(k.trial), 'em período de teste', 'info'), kpi('Vencem em 7 dias', fInt(k.vence), k.vencidas ? `${k.vencidas} já vencida(s)` : 'licenças', k.vence ? 'warn' : ''), kpi('Chamados abertos', fInt(k.abertos), `${k.aguardando} aguardando você`, k.aguardando ? 'bad' : ''),
+    kpi('Notas hoje', fInt(k.nfHoje), 'autorizadas'), kpi('Notas 30 dias', fInt(k.nf30), 'NFC-e + NF-e'), kpi('Notas total', fInt(k.nfTot), 'desde o início'), kpi('Vendas hoje', fInt(k.vendasHoje), fBRL(k.valHoje)), kpi('Vendido no mês', k.fatMes === null ? '—' : fBRLs(k.fatMes), 'soma dos clientes', 'acc')];
+  $('#main').innerHTML = head('Visão geral', 'Resumo de todos os clientes e do negócio.') + al + `<div class="kpis">${cards.join('')}</div>
+  <div class="grid g3" style="margin-bottom:14px">${cvCard('c-ver', 'Clientes por versão', 'quem está em cada versão')}${cvCard('c-nf', 'Tipo de cliente', 'NF × só cupom × sem vendas')}${cvCard('c-on', 'Clientes online por dia', 'quantos abriram o sistema em cada dia')}</div>
+  <div class="grid g2" style="margin-bottom:14px">${cvCard('c-nfd', 'Notas fiscais por dia', 'autorizadas (todos os clientes)')}${cvCard('c-vd', 'Vendas por dia', 'quantidade e valor (R$)')}</div>
+  <div class="grid g2" style="margin-bottom:14px">${cvCard('c-mod', 'Módulos mais usados', 'contratados × usados nos últimos 30 dias', 'tall')}${cvCard('c-rk', 'Ranking: vendas do mês', 'top 10 clientes (R$)', 'tall')}</div>
+  <div class="grid g2">${cvCard('c-rev', 'Receita de mensalidades', 'pagamentos aprovados por mês (R$)')}<div class="card"><h3>Últimas atualizações publicadas</h3><div class="sub">versão ativa: <b>${esc(vNice(ativaVer()))}</b></div>${arr(S.res?.deploys).slice(0, 5).map((d) => `<div class="row" style="padding:7px 0;border-top:1px solid var(--line)"><b class="mono">${esc(vNice(d.version_name))}</b><span class="chip ${d.status === 'active' ? 'ok' : ''}">${esc(d.status)}</span><span class="mu sm">${fDT(d.created_at)}</span><span class="sm" style="flex-basis:100%">${esc(d.notes || '')}</span></div>`).join('') || '<div class="empty">Nenhuma atualização publicada ainda.</div>'}</div></div>`;
+  graficosVisao(); 
+}
+function graficosVisao() {
+  const C = S.clientes, P = pal(), H = arr(S.res?.historico), d30 = dias(H).slice(-30), semHist = 'Sem histórico ainda (rode o supabase_painel_extra.sql).';
+  const ver = {}; C.forEach((u) => { const v = vNice(u.system_version); ver[v] = (ver[v] || 0) + 1; });
+  const vk = Object.keys(ver).sort((a, b) => vCmp(b, a));
+  chart('c-ver', { type: 'bar', data: { labels: vk, datasets: [{ data: vk.map((k) => ver[k]), backgroundColor: P[0], borderRadius: 6 }] }, options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }, C.length ? '' : 'Sem clientes ainda.');
+  const nfc = C.filter((u) => u.uses_nf).length, cp = C.filter((u) => u.uses_coupon_only).length, ou = C.length - nfc - cp;
+  chart('c-nf', { type: 'doughnut', data: { labels: ['Usa NF', 'Só cupom', 'Sem vendas / outros'], datasets: [{ data: [nfc, cp, ou], backgroundColor: [P[0], P[1], P[2]], borderColor: css('--surf'), borderWidth: 2 }] }, options: { plugins: { legend: { display: true, position: 'bottom' } } } }, C.length ? '' : 'Sem clientes ainda.');
+  const on = {}; H.forEach((r) => { if (r.max_online) on[r.day] = (on[r.day] || 0) + 1; });
+  chart('c-on', { type: 'line', data: { labels: d30.map(fDay), datasets: [{ data: d30.map((d) => on[d] || 0), borderColor: P[1], backgroundColor: P[1] + '33', fill: true, tension: .3, pointRadius: 2 }] }, options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }, H.length ? '' : semHist);
+  const nd = porDia(H, 'nf_issued'), vd = porDia(H, 'sales'), vv = porDia(H, 'sales_value');
+  chart('c-nfd', { type: 'bar', data: { labels: d30.map(fDay), datasets: [{ label: 'Notas', data: d30.map((d) => nd[d] || 0), backgroundColor: P[0], borderRadius: 4 }] }, options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }, H.length ? '' : semHist);
+  chart('c-vd', { type: 'bar', data: { labels: d30.map(fDay), datasets: [{ label: 'Vendas', data: d30.map((d) => vd[d] || 0), backgroundColor: P[2], borderRadius: 4, yAxisID: 'y' }, { type: 'line', label: 'R$', data: d30.map((d) => vv[d] || 0), borderColor: P[3], tension: .3, pointRadius: 2, yAxisID: 'y1' }] }, options: { plugins: { legend: { display: true, position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } }, y1: { position: 'right', beginAtZero: true, grid: { drawOnChartArea: false } } } } }, H.length ? '' : semHist);
+  const lic = {}, uso = {}; C.forEach((u) => { arr(ex(u).modules).forEach((m) => { lic[m] = (lic[m] || 0) + 1; }); Object.entries(usoModulos(u)).forEach(([m, n]) => { uso[m] = (uso[m] || 0) + n; }); });
+  const mk = [...new Set([...Object.keys(lic), ...Object.keys(uso)])].sort((a, b) => (uso[b] || 0) - (uso[a] || 0) || (lic[b] || 0) - (lic[a] || 0)).slice(0, 12);
+  const temUso = Object.keys(uso).length;
+  chart('c-mod', { type: 'bar', data: { labels: mk.map(vName), datasets: [{ label: 'Clientes que contrataram', data: mk.map((m) => lic[m] || 0), backgroundColor: P[2], borderRadius: 4 }].concat(temUso ? [{ label: 'Ações nos últimos 30 dias', data: mk.map((m) => uso[m] || 0), backgroundColor: P[0], borderRadius: 4 }] : []) }, options: { indexAxis: 'y', plugins: { legend: { display: true, position: 'bottom' } } } }, mk.length ? '' : 'Os clientes ainda não enviaram dados de módulos.');
+  const rk = C.filter((u) => nInt(ex(u).sales_month_value) > 0).sort((a, b) => nInt(ex(b).sales_month_value) - nInt(ex(a).sales_month_value)).slice(0, 10);
+  chart('c-rk', { type: 'bar', data: { labels: rk.map((u) => u.client_name || '?'), datasets: [{ data: rk.map((u) => nInt(ex(u).sales_month_value)), backgroundColor: P[1], borderRadius: 4 }] }, options: { indexAxis: 'y' } }, rk.length ? '' : 'Sem vendas no mês informadas pelos clientes.');
+  const rv = {}; arr(S.res?.pagamentos).filter((p) => p.status === 'approved').forEach((p) => { const m = String(p.approved_at || p.created_at).slice(0, 7); rv[m] = (rv[m] || 0) + nInt(p.total); });
+  const rm = Object.keys(rv).sort().slice(-12);
+  chart('c-rev', { type: 'bar', data: { labels: rm.map((m) => m.split('-').reverse().join('/')), datasets: [{ data: rm.map((m) => rv[m]), backgroundColor: P[5], borderRadius: 6 }] } }, rm.length ? '' : 'Nenhum pagamento aprovado ainda.');
+}
+
+/* =========================== AO VIVO =========================== */
+function sessoes(u) {
+  const s = arr(ex(u).sessions_now); if (!s.length) return online(u) ? '<span class="mu sm">sem dados de sessão (versão antiga)</span>' : '<span class="mu">—</span>';
+  return `<div class="sess">${s.map((x) => `<div class="ses"><b>${esc(x.user || '?')}</b><span class="v">${esc(vName(x.view))}</span><span class="mu">${idle(x.idle_s)}</span></div>`).join('')}</div>`;
+}
+const caixa = (u) => has(ex(u).cash_open) ? (ex(u).cash_open ? '<span class="chip ok">aberto</span>' : '<span class="chip">fechado</span>') : '—';
+let liveOff = false;
+function pAoVivo() {
+  const on = S.clientes.filter(online), off = S.clientes.filter((u) => !online(u));
+  const logados = sum(on, (u) => arr(ex(u).sessions_now).length);
+  const lista = liveOff ? on.concat(off) : on;
+  $('#main').innerHTML = head('Ao vivo', 'Quem está usando o sistema agora e em qual tela. Atualiza sozinho a cada 15 s.', `<label class="chip" style="cursor:pointer"><input type="checkbox" id="lvoff" ${liveOff ? 'checked' : ''}> mostrar offline</label>`) +
+    `<div class="cdown"><i id="cd"></i></div><div class="kpis" style="margin-bottom:12px">${kpi('Lojas online', on.length, `de ${S.clientes.length}`, 'ok')}${kpi('Pessoas logadas', logados || '—', 'sessões ativas agora')}${kpi('Caixas abertos', on.filter((u) => ex(u).cash_open).length, 'entre os online')}</div>
+    <div class="tw"><table class="t rt"><thead><tr><th>Loja</th><th>Versão</th><th>Quem está logado e onde</th><th>Última venda</th><th>Caixa</th><th>Túnel</th></tr></thead><tbody>${lista.map((u) => `<tr class="cl" data-c="${esc(u.cnpj_or_id)}"><td class="nm" data-l="Loja"><span class="dot${online(u) ? ' on' : ''}"></span>&nbsp;${esc(u.client_name || 'Sem nome')}<div class="mu sm" style="font-weight:400">${esc(u.cnpj_or_id)}</div></td><td data-l="Versão"><span class="mono">${esc(vNice(u.system_version))}</span></td><td data-l="Quem / tela">${sessoes(u)}</td><td data-l="Última venda">${esc(has(ex(u).last_sale_at) ? fDT(ex(u).last_sale_at) : '—')}</td><td data-l="Caixa">${caixa(u)}</td><td data-l="Túnel" onclick="event.stopPropagation()">${tunelBtn(u)}</td></tr>`).join('') || `<tr><td colspan="6" class="empty">Nenhum cliente online agora.</td></tr>`}</tbody></table></div>`;
+  $('#lvoff').onchange = (e) => { liveOff = e.target.checked; pAoVivo(); };
+  $$('tr.cl').forEach((tr) => tr.onclick = () => gaveta(tr.dataset.c));
+  clearInterval(T.cd); const t0 = Date.now(); T.cd = setInterval(() => { const el = $('#cd'); if (el) el.style.width = Math.max(0, 100 - (Date.now() - t0) / 150) + '%'; }, 250);
+}
+function iniciaLive() {
+  clearInterval(T.live);
+  T.live = setInterval(async () => { if (S.pagina !== 'aovivo' || document.hidden) return; try { const r = await api('clientes'); S.clientes = r.clientes; if (S.res) S.res.clientes = r.clientes; badges(); pAoVivo(); $('#cdot').className = 'dot on'; } catch { $('#cdot').className = 'dot'; } }, 15000);
+}
+
+/* =========================== CLIENTES =========================== */
+function filtrados() {
+  const { q, f, ord } = S.cli, ql = q.trim().toLowerCase(), av = ativaVer();
+  let L = S.clientes.filter((u) => {
+    if (ql && !(`${u.client_name} ${u.cnpj_or_id} ${ex(u).city || ''} ${ex(u).phone || ''}`.toLowerCase().includes(ql))) return false;
+    switch (f) { case 'online': return online(u); case 'offline': return !online(u); case 'nf': return u.uses_nf; case 'cupom': return u.uses_coupon_only; case 'trial': return ex(u).trial;
+      case 'vence': return has(ex(u).license_days_left) && ex(u).license_days_left <= 7; case 'inativa': return !u.is_active_account; case 'antiga': return av && vCmp(u.system_version, av) < 0; default: return true; }
+  });
+  const key = { nome: (u) => (u.client_name || '').toLowerCase(), ping: (u) => -(toDate(u.last_ping) || 0), mes: (u) => -nInt(ex(u).sales_month_value), licenca: (u) => has(ex(u).license_days_left) ? ex(u).license_days_left : 9e9 }[ord];
+  return L.sort((a, b) => key(a) > key(b) ? 1 : key(a) < key(b) ? -1 : 0);
+}
+function linhasClientes() {
+  const av = ativaVer();
+  return filtrados().map((u) => { const e = ex(u), dl = e.license_days_left, antiga = av && vCmp(u.system_version, av) < 0;
+    return `<tr class="cl" data-c="${esc(u.cnpj_or_id)}"><td class="nm" data-l="Loja">${esc(u.client_name || 'Sem nome')}<div class="mu sm" style="font-weight:400">${esc(u.cnpj_or_id)}</div></td><td data-l="Status">${status(u)}</td><td data-l="Versão"><span class="mono">${esc(vNice(u.system_version))}</span> ${antiga ? '<span class="chip warn">atualizar</span>' : ''}</td>
+    <td data-l="Plano">${u.uses_nf ? '<span class="chip acc">NF</span> ' : u.uses_coupon_only ? '<span class="chip">cupom</span> ' : ''}${e.trial ? '<span class="chip info">teste</span>' : ''}${!u.is_active_account ? '<span class="chip bad">inativa</span>' : ''}</td>
+    <td data-l="Licença">${has(dl) ? (dl < 0 ? `<span class="chip bad">vencida ${-dl} d</span>` : `<span class="chip ${dl <= 7 ? 'warn' : ''}">${dl} d</span>`) : '—'}</td><td class="r mono" data-l="Vendas hoje">${pingHoje(u) ? fInt(u.total_sales_today) : '—'}</td><td class="r mono" data-l="Mês">${has(e.sales_month_value) ? fBRL(e.sales_month_value) : '—'}</td><td data-l="Último contato">${ago(u.last_ping)}</td></tr>`; }).join('') || '<tr><td colspan="8" class="empty">Nenhum cliente encontrado.</td></tr>';
+}
+function pClientes() {
+  const opt = (v, t) => `<option value="${v}" ${S.cli.f === v ? 'selected' : ''}>${t}</option>`, so = (v, t) => `<option value="${v}" ${S.cli.ord === v ? 'selected' : ''}>${t}</option>`;
+  $('#main').innerHTML = head('Clientes', `${S.clientes.length} cadastrados`) + `<div class="bar"><div class="sr grow">${ic('search')}<input type="search" id="cq" placeholder="Buscar por nome, CNPJ, cidade…" value="${esc(S.cli.q)}"></div>
+  <select id="cf" style="width:auto">${opt('todos', 'Todos')}${opt('online', 'Online')}${opt('offline', 'Offline')}${opt('nf', 'Usam NF')}${opt('cupom', 'Só cupom')}${opt('trial', 'Em teste')}${opt('vence', 'Licença vencendo / vencida')}${opt('inativa', 'Conta inativa')}${opt('antiga', 'Versão desatualizada')}</select>
+  <select id="co" style="width:auto">${so('nome', 'Ordem: nome')}${so('ping', 'Ordem: último contato')}${so('mes', 'Ordem: vendas do mês')}${so('licenca', 'Ordem: licença')}</select></div>
+  <div class="tw"><table class="t rt"><thead><tr><th>Loja</th><th>Status</th><th>Versão</th><th>Plano</th><th>Licença</th><th class="r">Vendas hoje</th><th class="r">Mês</th><th>Contato</th></tr></thead><tbody id="cb">${linhasClientes()}</tbody></table></div>`;
+  const rf = () => { $('#cb').innerHTML = linhasClientes(); $$('#cb tr.cl').forEach((tr) => tr.onclick = () => gaveta(tr.dataset.c)); };
+  $('#cq').oninput = (e) => { S.cli.q = e.target.value; rf(); }; $('#cf').onchange = (e) => { S.cli.f = e.target.value; rf(); }; $('#co').onchange = (e) => { S.cli.ord = e.target.value; rf(); }; rf();
+}
+const kv = (a) => `<div class="kv">${a.map(([l, v]) => `<div><span>${l}</span><b>${v === undefined || v === null || v === '' ? '—' : v}</b></div>`).join('')}</div>`;
+const sim = (v) => has(v) ? (v ? 'Sim' : 'Não') : '—';
+function gaveta(cid) {
+  const u = S.clientes.find((x) => x.cnpj_or_id === cid); if (!u) return; const e = ex(u), n = e.nf_stats || {}, av = ativaVer();
+  const ua = arr(e.user_activity), H = arr(S.res?.historico).filter((r) => r.cnpj_or_id === cid).slice(-30);
+  $('#drawer').innerHTML = `<div class="dh"><div><h2>${esc(u.client_name || 'Sem nome')}</h2><div class="row mu sm"><span class="mono">${esc(u.cnpj_or_id)}</span>${status(u)}<span>${esc(e.city || '')} ${esc(e.uf || '')}</span><span>${esc(e.phone || '')}</span></div></div><div class="row">${tunelBtn(u, false)}<button class="btn" id="dx">${ic('x')}</button></div></div>
+  ${online(u) ? `<div class="sec">Agora</div>${sessoes(u)}` : ''}
+  <div class="sec">Plano e licença</div>${kv([['Conta ativa', sim(u.is_active_account)], ['Plano NF', sim(e.plan_nf)], ['Teste grátis', sim(e.trial)], ['Licença válida até', e.license_valid_until], ['Dias restantes', has(e.license_days_left) ? e.license_days_left : '—'], ['Último pagamento', e.last_plan_paid ? fDT(e.last_plan_paid) : '—'], ['Máquinas extras', e.machines_extra], ['Máquinas em uso', e.machines_in_use]])}
+  <div class="sec">Módulos contratados</div><div class="chips">${arr(e.modules).map((m) => `<span class="chip">${esc(vName(m))}</span>`).join('') || '<span class="mu">—</span>'}</div>
+  <div class="sec">Vendas</div>${kv([['Hoje', pingHoje(u) ? fInt(u.total_sales_today) : '—'], ['Valor hoje', has(e.sales_today_value) ? fBRL(e.sales_today_value) : '—'], ['Semana', has(e.sales_week_value) ? fBRL(e.sales_week_value) : '—'], ['Mês', has(e.sales_month_value) ? fBRL(e.sales_month_value) : '—'], ['Ticket médio hoje', has(e.avg_ticket_today) ? fBRL(e.avg_ticket_today) : '—'], ['Total de vendas', fInt(e.sales_total)], ['Última venda', e.last_sale_at ? fDT(e.last_sale_at) : '—'], ['Caixa', has(e.cash_open) ? (e.cash_open ? 'Aberto' : 'Fechado') : '—'], ['Dias ativos na semana', u.days_active_week]])}
+  <div class="sec">Notas fiscais</div>${kv([['Ambiente fiscal', e.fiscal_env], ['Certificado carregado', sim(e.cert_loaded)], ['NFC-e 30 dias', fInt(n.nfce_30d)], ['NF-e 30 dias', fInt(n.nfe_30d)], ['NFC-e total', fInt(n.nfce_total)], ['NF-e total', fInt(n.nfe_total)], ['Autorizadas', fInt(n.authorized ?? e.nf_total_authorized)], ['Pendentes', fInt(n.pending ?? e.nf_pending)], ['Rejeitadas', fInt(n.rejected ?? e.nf_rejected)], ['Canceladas', fInt(n.cancelled)], ['Hoje', fInt(n.today)]])}
+  <div class="sec">Perfis de usuário ${has(e.profiles_total) ? `<span class="chip ok">${fInt(e.profiles_active_7d)} ativos em 7 d de ${fInt(e.profiles_total)}</span>` : ''}</div>
+  ${ua.length ? `<div class="tw"><table class="t"><thead><tr><th>Usuário</th><th class="r">Vendas 7d</th><th class="r">Vendas 30d</th><th>Última venda</th><th>Última ação</th><th class="r">Ações 30d</th></tr></thead><tbody>${ua.map((x) => `<tr><td class="nm">${esc(x.name || x.user)}<div class="mu sm" style="font-weight:400">${esc(x.user)}</div></td><td class="r mono">${fInt(x.sales_7d)}</td><td class="r mono">${fInt(x.sales_30d)}</td><td>${x.last_sale_at ? fDT(x.last_sale_at) : '—'}</td><td>${x.last_action_at ? fDT(x.last_action_at) + ' · ' + esc(vName(x.last_action_mod)) : '—'}</td><td class="r mono">${fInt(x.actions_30d)}</td></tr>`).join('')}</tbody></table></div>` : '<div class="mu">Sem dados por usuário (cliente com versão antiga).</div>'}
+  <div class="sec">Sistema</div>${kv([['Versão', vNice(u.system_version) + (av && vCmp(u.system_version, av) < 0 ? ' (ativa: ' + vNice(av) + ')' : '')], ['Atualização pendente', e.update_pending || 'nenhuma'], ['Atualização automática', sim(e.update_auto)], ['Build', e.app_build], ['Sistema operacional', e.os], ['Computador', e.host], ['Ligado desde', e.running_since ? fDT(e.running_since) : '—'], ['Último backup', e.last_backup ? fDT(e.last_backup) : '—'], ['Usuários', fInt(e.users_count)], ['Produtos', fInt(e.products_count)], ['Último contato', fDTf(u.last_ping)], ['Cliente desde', fDTf(u.first_seen)]])}
+  <div class="sec">Últimos 30 dias</div><div class="grid g2"><div class="card"><h3>Vendas</h3><div class="cv sm"><canvas id="d-v"></canvas></div></div><div class="card"><h3>Notas</h3><div class="cv sm"><canvas id="d-n"></canvas></div></div></div>
+  <details style="margin-top:14px"><summary class="mu">Ver dados brutos</summary><pre class="code">${esc(JSON.stringify(u, null, 2))}</pre></details>`;
+  $('#drawer').classList.add('on'); $('#ov').classList.add('on'); $('#drawer').scrollTop = 0; $('#dx').onclick = fechaGaveta;
+  const P = pal(), lb = H.map((r) => fDay(r.day));
+  chart('d-v', { type: 'bar', data: { labels: lb, datasets: [{ data: H.map((r) => r.sales), backgroundColor: P[2], borderRadius: 3 }] } }, H.length ? '' : 'Sem histórico.');
+  chart('d-n', { type: 'bar', data: { labels: lb, datasets: [{ data: H.map((r) => r.nf_issued), backgroundColor: P[0], borderRadius: 3 }] } }, H.length ? '' : 'Sem histórico.');
+}
+function fechaGaveta() { $('#drawer').classList.remove('on'); $('#ov').classList.remove('on'); ['d-v', 'd-n'].forEach((k) => { try { charts[k]?.destroy(); } catch {} delete charts[k]; }); }
+$('#ov').onclick = fechaGaveta; addEventListener('keydown', (e) => { if (e.key === 'Escape') { fechaGaveta(); $('#lb').classList.remove('on'); } });
+
+/* =========================== NOTAS FISCAIS =========================== */
+function pNF() {
+  const C = S.clientes, n = (u) => ex(u).nf_stats || {}, H = arr(S.res?.historico), k = kpis();
+  const rows = C.filter((u) => u.uses_nf || nInt(n(u).nfce_total) + nInt(n(u).nfe_total) + nInt(ex(u).nf_total_authorized) > 0).map((u) => ({ u, c30: nInt(n(u).nfce_30d), e30: nInt(n(u).nfe_30d), pend: nInt(n(u).pending ?? ex(u).nf_pending), rej: nInt(n(u).rejected ?? ex(u).nf_rejected), tot: has(n(u).nfce_total) || has(n(u).nfe_total) ? nInt(n(u).nfce_total) + nInt(n(u).nfe_total) : nInt(ex(u).nf_total_authorized) })).sort((a, b) => b.c30 + b.e30 - a.c30 - a.e30);
+  const only = S.nfOnly;
+  $('#main').innerHTML = head('Notas fiscais', 'Quem emite nota, quanto e onde há problemas.') + `<div class="kpis">${kpi('Usam NF', k.nf, `de ${k.total} clientes`, 'acc')}${kpi('Só cupom', k.cupom)}${kpi('Hoje', fInt(k.nfHoje))}${kpi('30 dias', fInt(k.nf30))}${kpi('NFC-e (total)', fInt(sum(C, (u) => n(u).nfce_total)))}${kpi('NF-e (total)', fInt(sum(C, (u) => n(u).nfe_total)))}${kpi('Pendentes', fInt(sum(C, (u) => n(u).pending ?? ex(u).nf_pending)), '', sum(C, (u) => n(u).pending ?? ex(u).nf_pending) ? 'warn' : '')}${kpi('Rejeitadas', fInt(sum(C, (u) => n(u).rejected ?? ex(u).nf_rejected)), '', sum(C, (u) => n(u).rejected ?? ex(u).nf_rejected) ? 'bad' : '')}</div>
+  <div class="grid g2" style="margin-bottom:14px">${cvCard('n-mod', 'Por modelo (30 dias)', 'NFC-e × NF-e')}${cvCard('n-dia', 'Notas por dia', 'todos os clientes')}</div>
+  <div class="bar"><h3 class="grow">Ranking por cliente</h3><label class="chip" style="cursor:pointer"><input type="checkbox" id="nfo" ${only ? 'checked' : ''}> só com pendentes / rejeitadas</label></div>
+  <div class="tw"><table class="t rt"><thead><tr><th>Cliente</th><th>Ambiente</th><th class="r">NFC-e 30d</th><th class="r">NF-e 30d</th><th class="r">Total</th><th class="r">Pendentes</th><th class="r">Rejeitadas</th><th>Certificado</th></tr></thead><tbody>${rows.filter((r) => !only || r.pend || r.rej).map((r) => `<tr class="cl" data-c="${esc(r.u.cnpj_or_id)}"><td class="nm" data-l="Cliente">${esc(r.u.client_name || '?')}</td><td data-l="Ambiente">${esc(ex(r.u).fiscal_env || '—')}</td><td class="r mono" data-l="NFC-e 30d">${has(n(r.u).nfce_30d) ? r.c30 : '—'}</td><td class="r mono" data-l="NF-e 30d">${has(n(r.u).nfe_30d) ? r.e30 : '—'}</td><td class="r mono" data-l="Total">${r.tot || '—'}</td><td class="r mono" data-l="Pendentes">${r.pend ? `<span class="chip warn">${r.pend}</span>` : 0}</td><td class="r mono" data-l="Rejeitadas">${r.rej ? `<span class="chip bad">${r.rej}</span>` : 0}</td><td data-l="Certificado">${sim(ex(r.u).cert_loaded)}</td></tr>`).join('') || '<tr><td colspan="8" class="empty">Nenhum cliente nesta lista.</td></tr>'}</tbody></table></div>`;
+  $('#nfo').onchange = (e) => { S.nfOnly = e.target.checked; pNF(); }; $$('tr.cl').forEach((tr) => tr.onclick = () => gaveta(tr.dataset.c));
+  const P = pal(), c30 = sum(C, (u) => n(u).nfce_30d), e30 = sum(C, (u) => n(u).nfe_30d), d = dias(H).slice(-30), a = porDia(H, 'nfce'), b = porDia(H, 'nfe'), t = porDia(H, 'nf_issued');
+  chart('n-mod', { type: 'doughnut', data: { labels: ['NFC-e', 'NF-e'], datasets: [{ data: [c30, e30], backgroundColor: [P[0], P[2]], borderColor: css('--surf'), borderWidth: 2 }] }, options: { plugins: { legend: { display: true, position: 'bottom' } } } }, c30 + e30 ? '' : 'Os clientes ainda não enviaram o detalhe por modelo.');
+  chart('n-dia', { type: 'bar', data: { labels: d.map(fDay), datasets: [{ label: 'Total', data: d.map((x) => t[x] || 0), backgroundColor: P[0], borderRadius: 4 }] }, options: { scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }, H.length ? '' : 'Sem histórico ainda (rode o supabase_painel_extra.sql).');
+}
+
+/* =========================== CHAMADOS =========================== */
+const STC = { aberto: ['bad', 'Aberto'], atendimento: ['warn', 'Em atendimento'], resolvido: ['ok', 'Resolvido'] };
+const catNome = (id) => (S.tk.cats.find((c) => c.id === id) || {}).name || '';
+async function pollChamados(render) {
+  try {
+    const r = await api('chamados_listar'); const T0 = S.tk; T0.lista = r.chamados; T0.cont = r.contagem; T0.cats = r.categorias || T0.cats;
+    if (S.res) S.res.chamados = r.contagem; badges();
+    if (S.pagina === 'chamados' && render !== false) { listaChamados(); const s = T0.lista.find((x) => x.id === T0.sel); if (s && T0.selAt && s.updated_at !== T0.selAt) abrirChamado(T0.sel, true); }
+  } catch (e) { /* silencioso: tenta no próximo ciclo */ }
+}
+function listaChamados() {
+  const t = S.tk, q = t.busca.toLowerCase(), c = t.cont || {};
+  const L = t.lista.filter((x) => (t.filtro === 'todos' || x.status === t.filtro || (t.filtro === 'aguardando' && x.aguardando_dev)) && (!q || `${x.client_name} ${x.subject}`.toLowerCase().includes(q)));
+  const el = $('#tkl'); if (!el) return;
+  el.innerHTML = L.map((x) => { const cli = S.clientes.find((c) => c.cnpj_or_id === x.client_id); const tun = cli ? safeUrl(ex(cli).tunnel_url) : '';
+    return `<div class="tki ${x.id === t.sel ? 'on' : ''}" data-id="${x.id}"><div class="a"><span>${esc(x.client_name || 'Cliente')}</span><span class="mu sm" style="font-weight:400">${ago(x.updated_at)}</span></div><div class="b">${esc(x.subject || '(sem assunto)')}</div><div class="row"><span class="chip ${STC[x.status]?.[0] || ''}">${STC[x.status]?.[1] || esc(x.status)}</span>${x.aguardando_dev ? '<span class="chip acc">aguardando você</span>' : ''}${catNome(x.category_id) ? `<span class="chip">${esc(catNome(x.category_id))}</span>` : ''}${tun ? `<span class="chip ok">${ic('ext')} túnel</span>` : ''}</div></div>`; }).join('') || '<div class="empty">Nenhum chamado aqui.</div>';
+  $$('.tki', el).forEach((d) => d.onclick = () => abrirChamado(d.dataset.id));
+  const tb = $('#tkt'); if (tb) tb.innerHTML = [['todos', 'Todos'], ['aguardando', 'Aguardando você (' + nInt(c.aguardando_dev) + ')'], ['aberto', 'Abertos (' + nInt(c.abertos) + ')'], ['atendimento', 'Atendimento (' + nInt(c.atendimento) + ')'], ['resolvido', 'Resolvidos (' + nInt(c.resolvidos) + ')']].map(([k, n]) => `<span class="tab ${t.filtro === k ? 'on' : ''}" data-f="${k}">${n}</span>`).join('');
+  $$('#tkt .tab').forEach((d) => d.onclick = () => { t.filtro = d.dataset.f; listaChamados(); });
+}
+function pChamados() {
+  $('#main').innerHTML = head('Chamados', 'Suporte dos clientes (chat). Atualiza a cada 20 s.') + `<div class="bar"><div class="tabs" id="tkt"></div><div class="sr grow" style="max-width:300px">${ic('search')}<input type="search" id="tkq" placeholder="Buscar…" value="${esc(S.tk.busca)}"></div></div>
+  <div class="tk ${S.tk.sel ? 'th' : ''}" id="tkw"><div class="tkl" id="tkl"></div><div class="card tkt" id="tkv"><div class="empty">Escolha um chamado para ver a conversa.</div></div></div>`;
+  $('#tkq').oninput = (e) => { S.tk.busca = e.target.value; listaChamados(); };
+  listaChamados(); pollChamados(); if (S.tk.sel) abrirChamado(S.tk.sel, true);
+}
+const imgOk = (s) => /^data:image\/(png|jpe?g|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(String(s || '')) ? s : '';
+function msgHtml(m) { const im = imgOk(m.image); return `<div class="m ${m.sender === 'dev' ? 'dev' : 'cliente'}">${esc(m.body)}${im ? `<img src="${im}" alt="imagem enviada" data-z="1">` : ''}<small>${m.sender === 'dev' ? 'Você' : 'Cliente'} · ${fDT(m.created_at)}</small></div>`; }
+async function abrirChamado(id, silent) {
+  const t = S.tk; t.sel = id; $('#tkw')?.classList.add('th'); listaChamados();
+  const box = $('#tkv'); if (!box) return;
+  const keep = $('#tkin')?.value || '';
+  if (!silent) box.innerHTML = '<div class="empty"><span class="spin"></span></div>';
+  try {
+    const r = await api('chamado_ver', { id }); if (t.sel !== id) return; t.msgs = r.mensagens; t.selAt = r.chamado.updated_at; const c = r.chamado;
+    const cli = S.clientes.find((x) => x.cnpj_or_id === c.client_id);
+    const tun = cli ? safeUrl(ex(cli).tunnel_url) : '';
+    const tunLine = `<div class="row mu sm" style="gap:8px;flex-wrap:wrap"><b>${ic('ext')} Túnel de acesso:</b>${tun ? `<span class="mono" style="user-select:all">${esc(tun)}</span>${tunelBtn(cli, true)}` : `<span>${cli ? 'desligado agora' : 'cliente não encontrado / offline'}</span>`}</div>`;
+    box.innerHTML = `<div class="tkh"><div class="row"><button class="btn sm tkback" id="tkb">${ic('back')}</button><div><b>${esc(c.client_name || 'Cliente')}</b> <span class="chip ${STC[c.status]?.[0]}">${STC[c.status]?.[1] || esc(c.status)}</span><div class="mu sm">${esc(c.subject || '')} · ${esc(catNome(c.category_id))} · aberto ${fDT(c.created_at)}${c.reopened_count ? ` · reaberto ${c.reopened_count}x` : ''}</div>${tunLine}</div></div>
+      <div class="row">${c.status !== 'atendimento' && c.status !== 'resolvido' ? '<button class="btn sm" data-s="atendimento">Em atendimento</button>' : ''}${c.status !== 'resolvido' ? '<button class="btn sm ok" data-s="resolvido">' + ic('check') + ' Resolver</button>' : '<button class="btn sm" data-s="aberto">Reabrir</button>'}</div></div>
+      <div class="msgs" id="msgs">${r.mensagens.map(msgHtml).join('') || '<div class="empty">Sem mensagens.</div>'}</div>
+      <div class="comp"><textarea id="tkin" placeholder="Responder como desenvolvedor… (Ctrl+Enter envia)"></textarea><button class="btn pri" id="tks">${ic('send')} Enviar</button></div>`;
+    $('#tkin').value = keep; const mm = $('#msgs'); mm.scrollTop = mm.scrollHeight;
+    $('#tkb').onclick = () => { t.sel = null; $('#tkw').classList.remove('th'); };
+    $$('[data-s]', box).forEach((b) => b.onclick = async () => { try { await api('chamado_status', { id, status: b.dataset.s }); toast('Status atualizado'); await pollChamados(); abrirChamado(id, true); } catch (e) { toast(e.message, true); } });
+    $$('img[data-z]', box).forEach((i) => i.onclick = () => { $('#lb img').src = i.src; $('#lb').classList.add('on'); });
+    const send = async () => { const tx = $('#tkin').value.trim(); if (!tx) return; $('#tks').disabled = true; try { await api('chamado_responder', { id, texto: tx }); $('#tkin').value = ''; await pollChamados(); await abrirChamado(id, true); } catch (e) { toast(e.message, true); $('#tks').disabled = false; } };
+    $('#tks').onclick = send; $('#tkin').onkeydown = (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) send(); };
+  } catch (e) { box.innerHTML = `<div class="alert bad">${esc(e.message)}</div>`; }
+}
+$('#lb').onclick = () => $('#lb').classList.remove('on');
+
+/* =========================== ATUALIZAÇÕES =========================== */
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+const fSize = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+function roleDe(nome) { const b = nome.split('/').pop(); return b === 'app.py' ? 'app' : /\.exe$/i.test(b) ? 'exe' : 'template'; }
+async function addArquivos(list, comPasta) {
+  for (const f of list) {
+    let nome = f.name; if (comPasta && f.webkitRelativePath) nome = f.webkitRelativePath.split('/').slice(1).join('/') || f.name;
+    if (!comPasta) nome = f.name;
+    const role = roleDe(nome); if (role === 'app') nome = 'app.py';
+    if (S.upd.files.some((x) => x.role === role && x.name === nome)) continue;
+    const e = { f, name: nome, role, size: f.size, sha: null }; S.upd.files.push(e); pUpdLista();
+    try { e.sha = hex(await crypto.subtle.digest('SHA-256', await f.arrayBuffer())); } catch (er) { e.erro = 'não consegui ler: ' + er.message; }
+    pUpdLista();
+  }
+}
+function pUpdLista() {
+  const el = $('#ulist'); if (!el) return; const U = S.upd;
+  el.innerHTML = U.files.map((x, i) => `<tr><td data-l="Arquivo" class="nm">${esc(x.name)}</td><td data-l="Tipo"><select data-r="${i}" style="width:auto"><option value="template" ${x.role === 'template' ? 'selected' : ''}>HTML / template</option><option value="app" ${x.role === 'app' ? 'selected' : ''}>app.py</option><option value="exe" ${x.role === 'exe' ? 'selected' : ''}>executável</option></select></td><td data-l="Tamanho" class="mono">${fSize(x.size)}</td><td data-l="SHA-256" class="mono sm">${x.erro ? esc(x.erro) : x.sha ? x.sha.slice(0, 16) + '…' : '<span class="spin"></span>'}</td><td data-l=""><button class="btn sm" data-d="${i}">${ic('x')}</button></td></tr>`).join('') || '<tr><td colspan="5" class="empty">Nenhum arquivo escolhido.</td></tr>';
+  $$('[data-d]', el).forEach((b) => b.onclick = () => { U.files.splice(+b.dataset.d, 1); pUpdLista(); });
+  $$('[data-r]', el).forEach((s) => s.onchange = () => { const x = U.files[+s.dataset.r]; x.role = s.value; if (x.role === 'app') x.name = 'app.py'; pUpdLista(); });
+}
+const meta = () => S.upd.files.map((x) => ({ role: x.role, name: x.name, sha256: x.sha, size: x.size }));
+function proxVer(v) { const t = vTup(v); if (!v) return ''; t[t.length - 1]++; return t.join('.'); }
+function pUpd() {
+  const av = ativaVer(), U = S.upd; if (!U.ver) U.ver = proxVer(av);
+  const clientes = S.clientes.slice().sort((a, b) => vCmp(a.system_version, b.system_version));
+  const atras = av ? clientes.filter((u) => vCmp(u.system_version, av) < 0).length : 0;
+  $('#main').innerHTML = head('Atualizações', 'Publique uma nova versão: os clientes baixam sozinhos e instalam ao fechar o sistema.') + `<div class="kpis">${kpi('Versão ativa', esc(vNice(av)), av ? 'a que os clientes recebem' : 'nenhuma publicada', 'acc')}${kpi('Clientes em dia', av ? S.clientes.length - atras : '—', '', 'ok')}${kpi('Precisam atualizar', av ? atras : '—', '', atras ? 'warn' : '')}${kpi('Baixada, aguardando', S.clientes.filter((u) => ex(u).update_pending).length, 'instala ao fechar')}</div>
+  <div class="card" style="margin-bottom:14px"><h3>Nova versão</h3><div class="sub">Escolha o HTML do sistema (<span class="mono">ts_sistem_x*.html</span>), o <span class="mono">app.py</span> e/ou o executável. A versão precisa ser MAIOR que a atual.</div>
+  <div class="grid g2"><div><label class="f">Número da versão</label><input type="text" id="uv" value="${esc(U.ver)}" placeholder="ex.: 6.1.1" class="mono"></div><div><label class="f">O que mudou (os clientes veem)</label><input type="text" id="un" value="${esc(U.notas)}" placeholder="ex.: correção no PDV"></div></div>
+  <div class="drop" id="drop" style="margin:12px 0"><b>Arraste os arquivos aqui</b> ou use os botões<div class="row" style="justify-content:center;margin-top:10px"><button class="btn" id="bf">Escolher arquivos</button><button class="btn" id="bd2">Escolher pasta templates</button></div><input type="file" id="fi" multiple hidden><input type="file" id="fd" webkitdirectory hidden></div>
+  <div class="tw"><table class="t rt"><thead><tr><th>Arquivo</th><th>Tipo</th><th>Tamanho</th><th>SHA-256</th><th></th></tr></thead><tbody id="ulist"></tbody></table></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="usim">Simular (não envia nada)</button><button class="btn pri" id="upub">${ic('upload')} Publicar versão</button></div><div id="uout"></div></div>
+  <div class="grid g2"><div><h3 style="margin-bottom:8px">Quem está em qual versão</h3><div class="tw"><table class="t rt"><thead><tr><th>Cliente</th><th>Versão</th><th>Situação</th></tr></thead><tbody>${clientes.map((u) => { const old = av && vCmp(u.system_version, av) < 0; return `<tr class="cl" data-c="${esc(u.cnpj_or_id)}"><td class="nm" data-l="Cliente">${esc(u.client_name || '?')}</td><td class="mono" data-l="Versão">${esc(vNice(u.system_version))}</td><td data-l="Situação">${ex(u).update_pending ? `<span class="chip info">baixou ${esc(vNice(ex(u).update_pending))}</span>` : old ? '<span class="chip warn">precisa atualizar</span>' : '<span class="chip ok">em dia</span>'} ${online(u) ? '' : '<span class="chip">offline</span>'}</td></tr>`; }).join('') || '<tr><td colspan="3" class="empty">Sem clientes.</td></tr>'}</tbody></table></div></div>
+  <div><h3 style="margin-bottom:8px">Histórico de publicações</h3><div class="tw"><table class="t rt"><thead><tr><th>Versão</th><th>Status</th><th>Quando</th><th>Notas</th></tr></thead><tbody>${arr(S.res?.deploys).map((d) => `<tr><td class="mono nm" data-l="Versão">${esc(vNice(d.version_name))}</td><td data-l="Status"><span class="chip ${d.status === 'active' ? 'ok' : ''}">${esc(d.status)}</span></td><td data-l="Quando">${fDT(d.created_at)}</td><td data-l="Notas">${esc(d.notes || '')}</td></tr>`).join('') || '<tr><td colspan="4" class="empty">Nada publicado ainda.</td></tr>'}</tbody></table></div></div></div>`;
+  pUpdLista(); $$('tr.cl').forEach((tr) => tr.onclick = () => gaveta(tr.dataset.c));
+  $('#uv').oninput = (e) => U.ver = e.target.value; $('#un').oninput = (e) => U.notas = e.target.value;
+  $('#bf').onclick = () => $('#fi').click(); $('#bd2').onclick = () => $('#fd').click();
+  $('#fi').onchange = (e) => { addArquivos([...e.target.files], false); e.target.value = ''; }; $('#fd').onchange = (e) => { addArquivos([...e.target.files], true); e.target.value = ''; };
+  const dz = $('#drop'); dz.ondragover = (e) => { e.preventDefault(); dz.classList.add('hv'); }; dz.ondragleave = () => dz.classList.remove('hv'); dz.ondrop = (e) => { e.preventDefault(); dz.classList.remove('hv'); addArquivos([...e.dataTransfer.files], false); };
+  $('#usim').onclick = simular; $('#upub').onclick = publicar;
+}
+function validaUpd() {
+  const U = S.upd, av = ativaVer();
+  if (!/^\d+(\.\d+){0,3}$/.test(U.ver.trim())) return 'Digite uma versão válida, ex.: 6.1.1';
+  if (av && vCmp(U.ver, av) <= 0) return `A versão ${U.ver} precisa ser maior que a atual (${av}).`;
+  if (!U.files.length) return 'Escolha ao menos um arquivo.'; if (U.files.some((x) => !x.sha)) return 'Aguarde: ainda calculando o SHA-256 dos arquivos.';
+  return '';
+}
+async function simular() {
+  const out = $('#uout'), U = S.upd, er = U.files.length ? (U.files.some((x) => !x.sha) ? 'Aguarde o SHA-256.' : '') : 'Escolha ao menos um arquivo.'; if (er) { out.innerHTML = `<div class="alert">${er}</div>`; return; }
+  out.innerHTML = '<div class="empty"><span class="spin"></span></div>';
+  try { const r = await api('atualizar_simular', { versao: U.ver.trim(), notas: U.notas, arquivos: meta() });
+    out.innerHTML = (r.aviso_versao ? `<div class="alert" style="margin-top:12px">${esc(r.aviso_versao)}</div>` : '') + (r.erro_assinatura ? `<div class="alert bad" style="margin-top:12px">${esc(r.erro_assinatura)}</div>` : `<div class="alert ok" style="margin-top:12px">Simulação OK: manifesto assinado (nada foi enviado). Chave pública: <span class="mono">${esc(r.chave_publica)}</span></div>`) + `<pre class="code">${esc(JSON.stringify(r.manifest, null, 2))}</pre>`;
+  } catch (e) { out.innerHTML = `<div class="alert bad" style="margin-top:12px">${esc(e.message)}</div>`; }
+}
+function putArquivo(url, file, onp) {
+  return new Promise((res, rej) => { const x = new XMLHttpRequest(); x.open('PUT', url); x.setRequestHeader('x-upsert', 'true');
+    x.upload.onprogress = (e) => e.lengthComputable && onp(e.loaded / e.total); x.onload = () => x.status < 300 ? res() : rej(new Error('Storage ' + x.status + ': ' + x.responseText.slice(0, 150)));
+    x.onerror = () => rej(new Error('falha de rede no envio')); const fd = new FormData(); fd.append('cacheControl', '31536000'); fd.append('', new Blob([file], { type: 'application/octet-stream' })); x.send(fd); });
+}
+const b64 = (f) => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
+async function publicar() {
+  const U = S.upd, out = $('#uout'), er = validaUpd(); if (er) { out.innerHTML = `<div class="alert bad" style="margin-top:12px">${esc(er)}</div>`; return; }
+  if (!confirm(`Publicar a versão ${U.ver.trim()} para TODOS os clientes?\n\n${U.files.length} arquivo(s). Os clientes vão baixar e instalar ao fechar o sistema.`)) return;
+  if (U.busy) return; U.busy = true; $('#upub').disabled = true;
+  const logs = []; const show = (extra = '') => out.innerHTML = `<div class="card" style="margin-top:12px;background:var(--surf2)">${logs.map((l) => `<div class="row" style="margin-bottom:6px"><span style="flex:1">${l.t}</span><div class="prog" style="width:140px"><i style="width:${Math.round(l.p * 100)}%"></i></div></div>`).join('')}${extra}</div>`;
+  try {
+    logs.push({ t: 'Pedindo links de envio…', p: 0 }); show(); const r = await api('atualizar_urls', { versao: U.ver.trim(), arquivos: meta() }); logs[0].p = 1;
+    for (const u of r.urls) { const x = U.files.find((f) => f.role === u.role && f.name === u.name), L = { t: 'Enviando ' + esc(u.name), p: 0 }; logs.push(L); show();
+      try { await putArquivo(u.url_envio, x.f, (p) => { L.p = p; show(); }); }
+      catch (e) { if (x.size <= 3 * 1048576) { L.t += ' (método alternativo)'; await api('atualizar_enviar_b64', { versao: U.ver.trim(), role: x.role, name: x.name, sha256: x.sha, b64: await b64(x.f) }); } else throw e; }
+      L.p = 1; show(); }
+    const L2 = { t: 'Conferindo arquivos e assinando o manifesto…', p: .5 }; logs.push(L2); show();
+    const p = await api('atualizar_publicar', { versao: U.ver.trim(), notas: U.notas, arquivos: meta() }); L2.p = 1;
+    show(`<div class="alert ok" style="margin-top:8px">Versão ${esc(p.versao)} publicada! ${esc(p.aviso || '')}</div>`); toast('Versão publicada'); U.files = []; U.notas = ''; U.ver = '';
+    const rr = await api('resumo'); S.res = rr; S.clientes = rr.clientes; badges(); setTimeout(() => { if (S.pagina === 'atualizacoes') { const keep = out.innerHTML; pUpd(); $('#uout').innerHTML = keep; } }, 1200);
+  } catch (e) { show(`<div class="alert bad" style="margin-top:8px">${esc(e.message)}</div>`); }
+  U.busy = false; const b = $('#upub'); if (b) b.disabled = false;
+}
+
+/* =========================== CÓDIGOS =========================== */
+async function pCodigos() {
+  $('#main').innerHTML = head('Códigos', 'Códigos de liberação (dias de licença) e de redefinição de senha.') + `<div class="card" style="margin-bottom:14px"><div class="grid g3" style="align-items:end"><div><label class="f">Tipo</label><select id="gk"><option value="license">Liberação de licença</option><option value="reset">Redefinição de senha</option></select></div><div id="gdw"><label class="f">Dias</label><select id="gd"><option>30</option><option>90</option><option>180</option><option>365</option></select></div><div><label class="f">Quantidade</label><input type="number" id="gq" value="1" min="1" max="100"></div></div><div class="row" style="margin-top:12px"><button class="btn pri" id="gg">${ic('key')} Gerar</button></div><div id="gout"></div></div>
+  <div class="bar"><h3 class="grow">Códigos recentes</h3><select id="gf" style="width:auto"><option value="">Todos</option><option value="n">Não usados</option><option value="u">Usados</option></select></div><div class="tw"><table class="t rt"><thead><tr><th>Código</th><th>Tipo</th><th>Dias</th><th>Situação</th><th>Criado</th><th>Usado por</th></tr></thead><tbody id="gb"><tr><td colspan="6" class="empty"><span class="spin"></span></td></tr></tbody></table></div>`;
+  $('#gk').onchange = (e) => $('#gdw').style.display = e.target.value === 'license' ? '' : 'none';
+  $('#gg').onclick = async () => { const b = $('#gg'); b.disabled = true; try { const r = await api('codigos_gerar', { tipo: $('#gk').value, dias: $('#gd').value, qtd: $('#gq').value });
+    $('#gout').innerHTML = `<div class="alert ok" style="margin-top:12px">${r.codigos.length} código(s) gerado(s).</div>` + r.codigos.map((c) => `<div class="copybox" style="margin-bottom:6px"><span>${esc(c.code)}${c.days ? ` · ${c.days} dias` : ''}</span><button class="btn sm" data-cp="${esc(c.code)}">${ic('copy')} copiar</button></div>`).join('') + `<button class="btn" id="gall" style="margin-top:6px">${ic('copy')} Copiar todos</button>`;
+    $$('[data-cp]', $('#gout')).forEach((x) => x.onclick = () => copiar(x.dataset.cp)); $('#gall').onclick = () => copiar(r.codigos.map((c) => c.code).join('\n')); loadCodigos(); } catch (e) { toast(e.message, true); } b.disabled = false; };
+  $('#gf').onchange = rCodigos; loadCodigos();
+}
+async function loadCodigos() { try { S.codigos = (await api('codigos_listar')).codigos; rCodigos(); } catch (e) { const g = $('#gb'); if (g) g.innerHTML = `<tr><td colspan="6"><div class="alert bad">${esc(e.message)}</div></td></tr>`; } }
+function rCodigos() {
+  const f = $('#gf')?.value, g = $('#gb'); if (!g) return; const L = arr(S.codigos).filter((c) => !f || (f === 'u') === !!c.used);
+  g.innerHTML = L.map((c) => `<tr><td data-l="Código"><span class="mono nm">${esc(c.code)}</span> <button class="btn sm ghost" data-cp="${esc(c.code)}">${ic('copy')}</button></td><td data-l="Tipo">${c.kind === 'reset' ? 'Senha' : 'Licença'}</td><td data-l="Dias">${c.days ?? '—'}</td><td data-l="Situação">${c.used ? '<span class="chip">usado</span>' : '<span class="chip ok">disponível</span>'}</td><td data-l="Criado">${fDT(c.created_at)}</td><td data-l="Usado por">${c.used ? esc((c.used_by || '') + ' ' + (c.used_by_instance || '').slice(0, 8)) + ' · ' + fDT(c.used_at) : '—'}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Nenhum código.</td></tr>';
+  $$('[data-cp]', g).forEach((x) => x.onclick = () => copiar(x.dataset.cp));
+}
+
+/* =========================== PAGAMENTOS =========================== */
+async function pPagamentos() {
+  $('#main').innerHTML = head('Pagamentos', 'Mensalidades recebidas pelo Mercado Pago.') + '<div class="empty"><span class="spin"></span></div>';
+  try { S.pagto = (await api('pagamentos')).pagamentos; } catch (e) { $('#main').innerHTML = head('Pagamentos') + `<div class="alert bad">${esc(e.message)}</div>`; return; }
+  const P = S.pagto, ap = P.filter((p) => p.status === 'approved'), mes = hoje().slice(0, 7), fl = S.pgf || '';
+  const stc = { approved: ['ok', 'aprovado'], pending: ['warn', 'pendente'], rejected: ['bad', 'recusado'], cancelled: ['', 'cancelado'] };
+  $('#main').innerHTML = head('Pagamentos', 'Mensalidades recebidas pelo Mercado Pago.') + `<div class="kpis">${kpi('Recebido (total)', fBRL(sum(ap, (p) => p.total)), ap.length + ' pagamentos', 'ok')}${kpi('Neste mês', fBRL(sum(ap.filter((p) => String(p.approved_at || p.created_at).startsWith(mes)), (p) => p.total)), '', 'acc')}${kpi('Pendentes', P.filter((p) => p.status === 'pending').length, 'ainda não pagos', 'warn')}${kpi('Com NF', ap.filter((p) => p.nf).length, 'planos aprovados')}</div>
+  <div class="card" style="margin-bottom:14px"><h3>Aprovado por mês</h3><div class="cv"><canvas id="p-m"></canvas></div></div>
+  <div class="bar"><select id="pf" style="width:auto"><option value="">Todos os status</option>${Object.keys(stc).map((k) => `<option value="${k}" ${fl === k ? 'selected' : ''}>${stc[k][1]}</option>`).join('')}</select></div>
+  <div class="tw"><table class="t rt"><thead><tr><th>Data</th><th>Loja</th><th>Status</th><th class="r">Valor</th><th>Plano</th><th>Referência</th></tr></thead><tbody>${P.filter((p) => !fl || p.status === fl).map((p) => `<tr><td data-l="Data">${fDT(p.approved_at || p.created_at)}</td><td class="nm" data-l="Loja">${esc(p.store || '—')}<div class="mu sm mono" style="font-weight:400">${esc(String(p.instance || '').slice(0, 10))}</div></td><td data-l="Status"><span class="chip ${(stc[p.status] || [''])[0]}">${esc((stc[p.status] || [0, p.status])[1])}</span></td><td class="r mono" data-l="Valor">${fBRL(p.total)}</td><td data-l="Plano">${p.months}m ${p.nf ? '· NF ' : ''}${p.upgrade ? '· upgrade ' : ''}${arr(p.modules).length ? '· ' + arr(p.modules).length + ' mód. ' : ''}${nInt(p.machines) ? '· +' + p.machines + ' máq.' : ''}</td><td class="mono sm" data-l="Ref.">${esc(p.ref)}</td></tr>`).join('') || '<tr><td colspan="6" class="empty">Nenhum pagamento.</td></tr>'}</tbody></table></div>`;
+  $('#pf').onchange = (e) => { S.pgf = e.target.value; pPagamentos(); };
+  const rv = {}; ap.forEach((p) => { const m = String(p.approved_at || p.created_at).slice(0, 7); rv[m] = (rv[m] || 0) + nInt(p.total); }); const ks = Object.keys(rv).sort().slice(-12);
+  chart('p-m', { type: 'bar', data: { labels: ks.map((m) => m.split('-').reverse().join('/')), datasets: [{ data: ks.map((k) => rv[k]), backgroundColor: pal()[5], borderRadius: 6 }] } }, ks.length ? '' : 'Nenhum pagamento aprovado ainda.');
+}
+
+/* =========================== MERCADO PAGO =========================== */
+const MPS = { tok: null, edge: null, st: null, teste: null };
+async function pMP() {
+  const st = (k) => MPS[k] === true ? 'ok' : MPS[k] === false ? 'bad' : '';
+  const hook = (MPS.st && MPS.st.webhook_url) || 'https://atptwsxkzgshmlfiqmqp.supabase.co/functions/v1/mp-mensalidade';
+  $('#main').innerHTML = head('Mercado Pago', 'Assistente para você receber as mensalidades dos clientes. Siga os 4 passos.') + `<div class="grid" style="max-width:860px">
+  <div class="card step ${st('tok')}"><div class="n">1</div><div><h3>Testar o Access Token</h3><div class="sub">O token fica guardado só no Netlify (variável MP_ACCESS_TOKEN). Aqui ele aparece mascarado.</div><div class="row"><button class="btn pri" id="m1">Testar token</button><span class="mu mono sm">${esc(MPS.st?.token?.mascarado || '')}</span></div><div id="o1"></div></div></div>
+  <div class="card step"><div class="n">2</div><div><h3>Cadastrar o Webhook no Mercado Pago</h3><div class="sub">Mercado Pago → Suas integrações → sua aplicação → Webhooks → Configurar notificações → cole a URL abaixo e marque o evento <b>Pagamentos</b>.</div><div class="copybox"><span>${esc(hook)}</span><button class="btn sm" id="m2">${ic('copy')} copiar</button></div></div></div>
+  <div class="card step ${st('edge')}"><div class="n">3</div><div><h3>Conferir a função do Supabase (mp-mensalidade)</h3><div class="sub">Verifica se a Edge Function está no ar (resposta 200).</div><div class="row"><button class="btn pri" id="m3">Verificar função</button></div><div id="o3"></div></div></div>
+  <div class="card step ${st('teste')}"><div class="n">4</div><div><h3>Criar cobrança de teste de R$ 1,00</h3><div class="sub">Gera um link de pagamento de R$ 1,00 (referência TESTE-…). Abra e pague para ver o dinheiro entrar na conta.</div><div class="row"><button class="btn pri" id="m4">Criar cobrança de teste</button></div><div id="o4"></div></div></div></div>`;
+  $('#m2').onclick = () => copiar(hook);
+  $('#m1').onclick = async () => { const o = $('#o1'); o.innerHTML = '<span class="spin"></span>'; try { const r = await api('mp_testar_token'); MPS.tok = true; o.innerHTML = `<div class="alert ok" style="margin-top:10px">Token válido (${esc(r.modo)}). Conta: <b>${esc(r.conta.apelido || r.conta.nome || r.conta.id)}</b> · ${esc(r.conta.email || '')} · ${esc(r.conta.pais || '')}<br><span class="mono sm">${esc(r.token)}</span></div>`; } catch (e) { MPS.tok = false; o.innerHTML = `<div class="alert bad" style="margin-top:10px">${esc(e.message)}</div>`; } $('#m1').closest('.step').className = 'card step ' + st('tok'); };
+  $('#m3').onclick = async () => { const o = $('#o3'); o.innerHTML = '<span class="spin"></span>'; try { const r = await api('mp_status'); MPS.st = r; MPS.edge = r.edge.ok; o.innerHTML = r.edge.ok ? `<div class="alert ok" style="margin-top:10px">Função no ar (HTTP ${r.edge.status}, ${r.edge.ms} ms).</div>` : `<div class="alert bad" style="margin-top:10px">Função não respondeu 200 (${esc(r.edge.status || 'sem resposta')}). ${esc(r.edge.erro || '')}<br>Publique com: <span class="mono sm">supabase functions deploy mp-mensalidade --no-verify-jwt</span></div>`; } catch (e) { MPS.edge = false; o.innerHTML = `<div class="alert bad" style="margin-top:10px">${esc(e.message)}</div>`; } $('#m3').closest('.step').className = 'card step ' + st('edge'); };
+  $('#m4').onclick = async () => { const o = $('#o4'); o.innerHTML = '<span class="spin"></span>'; try { const r = await api('mp_cobranca_teste'); MPS.teste = true; const l = safeUrl(r.init_point); o.innerHTML = `<div class="alert ok" style="margin-top:10px">Cobrança criada (${esc(r.ref)}).</div><div class="copybox"><span>${esc(l)}</span><button class="btn sm" data-cp="${esc(l)}">${ic('copy')}</button><a class="btn sm pri" href="${esc(l)}" target="_blank" rel="noopener">${ic('ext')} abrir</a></div>`; $$('[data-cp]', o).forEach((x) => x.onclick = () => copiar(x.dataset.cp)); } catch (e) { MPS.teste = false; o.innerHTML = `<div class="alert bad" style="margin-top:10px">${esc(e.message)}</div>`; } $('#m4').closest('.step').className = 'card step ' + st('teste'); };
+  if (!MPS.st) { try { MPS.st = await api('mp_status'); if (S.pagina === 'mp' && !$('#o3').innerHTML) { $('.copybox span').textContent = MPS.st.webhook_url; $('#m1').nextElementSibling.textContent = MPS.st.token.mascarado || (MPS.st.token.configurado ? '' : 'token não configurado'); } } catch {} }
+}
+
+/* =========================== rota =========================== */
+const RENDER = { visao: pVisao, aovivo: pAoVivo, clientes: pClientes, nf: pNF, chamados: pChamados, atualizacoes: pUpd, codigos: pCodigos, pagamentos: pPagamentos, mp: pMP };
+function rota(redraw) {
+  const id = (location.hash || '#visao').slice(1); const p = RENDER[id] ? id : 'visao';
+  const mudou = p !== S.pagina || !S.renderizada; S.pagina = p;
+  if (!redraw && !mudou) return;
+  if (S.pagina === 'atualizacoes' && S.upd.busy) return;
+  if (S.pagina === 'chamados' && !mudou && redraw === true) return;
+  if (mudou) { killCharts(); fechaGaveta(); $('#side').classList.remove('on'); window.scrollTo(0, 0); }
+  $$('.nav').forEach((a) => a.classList.toggle('on', a.dataset.p === p));
+  if (!S.res && p !== 'mp' && p !== 'codigos') return;
+  S.renderizada = true; RENDER[p]();
+}
+addEventListener('hashchange', () => rota(true));
+async function iniciar() {
+  try { S.cfg = await api('ping'); } catch (e) { $('#main').innerHTML = `<div class="alert bad"><b>A função do painel não respondeu.</b><br>${esc(e.message)}<br>Teste: abra /.netlify/functions/painel?acao=ping no seu site.</div>`; return; }
+  if (S.cfg.protegido) { try { await api('autenticar'); } catch { return; } }
+  await carregar(); rota(true); iniciaLive();
+  clearInterval(T.tk); T.tk = setInterval(() => { if (!document.hidden) pollChamados(); }, 20000);
+  clearInterval(T.ov); T.ov = setInterval(() => { if (!document.hidden && S.pagina === 'visao') carregar(); }, 60000);
+}
+iniciar();
+</script>
+</body>
+</html>

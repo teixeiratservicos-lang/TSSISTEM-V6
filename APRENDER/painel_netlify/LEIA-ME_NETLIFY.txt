@@ -1,0 +1,91 @@
+PAINEL DO DESENVOLVEDOR - TS SISTEM X  (guia para leigos)
+=========================================================
+
+O QUE É: um site só seu, para ver clientes ao vivo, chamados, publicar atualizações,
+gerar códigos e configurar o Mercado Pago. Não tem tela de login.
+
+IMPORTANTE (segurança, simples):
+ - Quem souber o ENDEREÇO do site consegue abrir o painel. Por isso: NÃO divulgue o
+   endereço e não o poste em lugar público.
+ - As chaves secretas NUNCA ficam na página: ficam guardadas só no Netlify.
+ - Quer proteger com uma senha depois? Crie a variável PAINEL_CHAVE (passo 3). O painel
+   passa a pedir essa chave. É opcional e vem desligada.
+
+
+PASSO 1 - Preparar o Supabase (uma vez só)
+ 1. Entre em supabase.com > seu projeto > SQL Editor > New query.
+ 2. Abra o arquivo  supabase_painel_extra.sql  (desta pasta), copie TUDO, cole e clique Run.
+    (Isso cria o histórico por dia para os gráficos. Pode rodar de novo sem problema.)
+
+
+PASSO 2 - Colocar o painel no ar no Netlify
+
+ CAMINHO RECOMENDADO (funciona sempre): GitHub
+ 1. Crie uma conta em github.com e um repositório NOVO e PRIVADO (ex.: painel-tsx).
+ 2. Envie para ele o CONTEÚDO desta pasta: index.html, netlify.toml, a pasta netlify
+    (com functions/painel.mjs) e este LEIA-ME. (No GitHub: "Add file > Upload files".
+    Arraste os arquivos e a pasta "netlify".)
+    NÃO envie chave_privada_update.pem nem .env.dev !
+ 3. Em app.netlify.com: "Add new site" > "Import an existing project" > GitHub > escolha
+    o repositório. Deixe tudo como está (Build command vazio; Publish directory: .) e
+    clique Deploy.
+
+ OUTRA OPÇÃO (linha de comando, também confiável):
+   npm install -g netlify-cli
+   netlify login
+   netlify deploy --prod      (dentro desta pasta; responda "Create & configure a new site")
+
+ ARRASTAR E SOLTAR (Netlify Drop - app.netlify.com/drop): é o mais fácil, MAS pode NÃO
+ funcionar: esse método às vezes publica só a página e NÃO publica a função (a parte
+ que conversa com o Supabase). Se o painel mostrar "Função não encontrada (404)", use o
+ caminho do GitHub ou da linha de comando acima. Nossa recomendação: GitHub.
+
+
+PASSO 3 - Variáveis de ambiente (as "senhas" do painel)
+ No Netlify: seu site > Site configuration > Environment variables > Add a variable.
+ Crie estas (nome EXATAMENTE assim):
+
+ 1) SUPABASE_SERVICE_KEY     (obrigatória)
+    Onde pegar: Supabase > Project Settings > API > "service_role" (clique em Reveal).
+    Copie e cole. (É a mesma que está no seu arquivo .env.dev.)
+
+ 2) UPDATE_PRIVATE_KEY_PEM   (obrigatória para publicar atualizações)
+    Onde pegar: abra o arquivo chave_privada_update.pem com o Bloco de Notas, selecione
+    TUDO (inclusive as linhas "-----BEGIN PRIVATE KEY-----" e "-----END PRIVATE KEY-----")
+    e cole no valor.
+
+ 3) MP_ACCESS_TOKEN          (opcional - só para o assistente do Mercado Pago)
+    Onde pegar: Mercado Pago > Suas integrações > sua aplicação > Credenciais de produção
+    > Access Token (começa com APP_USR-).
+
+ 4) PAINEL_CHAVE             (opcional - senha do painel)
+    Invente uma chave comprida. Se criar, o painel pede essa chave ao abrir.
+
+ Depois de salvar as variáveis: Deploys > "Trigger deploy" > "Deploy site"
+ (as variáveis só valem após um novo deploy).
+
+
+PASSO 4 - Testar se a função funciona
+ Abra no navegador:   https://SEU-SITE.netlify.app/.netlify/functions/painel?acao=ping
+ Deve aparecer algo como  {"ok":true, ... "config":{"supabase":true,"chave_privada":true,...}}
+  - "supabase": true      -> SUPABASE_SERVICE_KEY ok
+  - "chave_privada": true -> UPDATE_PRIVATE_KEY_PEM ok; "chave_confere": true significa
+                             que é a chave certa (a mesma do app dos clientes)
+  - Página "Not Found"/404 -> a função não foi publicada: use GitHub ou netlify deploy.
+
+
+PASSO 5 - Abrir o painel
+ Abra  https://SEU-SITE.netlify.app  (guarde nos favoritos; no celular funciona também).
+ Menu: Visão geral, Ao vivo, Clientes, Notas fiscais, Chamados, Atualizações, Códigos,
+ Pagamentos, Mercado Pago.
+
+
+COMO PUBLICAR UMA ATUALIZAÇÃO PELO PAINEL
+ Menu Atualizações > digite a versão (maior que a atual) > escolha ts_sistem_x*.html
+ (e/ou app.py) > "Simular" para conferir > "Publicar versão".
+ Os clientes recebem sozinhos e instalam ao fechar o sistema.
+
+SE ALGO DER ERRADO
+ - "Falta a variável ..." : crie a variável no passo 3 e faça novo deploy.
+ - Gráficos por dia vazios: rode o supabase_painel_extra.sql (passo 1).
+ - Mercado Pago: o assistente mostra exatamente qual passo falhou.
