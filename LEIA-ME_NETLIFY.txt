@@ -1,5 +1,5 @@
 PAINEL DO DESENVOLVEDOR - TS SISTEM X  (guia para leigos)
-=========================================================
+=================================================================================================
 
 O QUE É: um site só seu, para ver clientes ao vivo, chamados, publicar atualizações,
 gerar códigos e configurar o Mercado Pago. Não tem tela de login.
